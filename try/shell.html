@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insider Narrative Map · PeachMo16</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6f0;--ink:#242944;--blue:#304ab4;--mute:#5a6075;--border:#ccd1e1;--hi:#ffdb86;--bg:#fffefa;--sky:#e7ecfa;--hot:#954123}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+main{width:min(92%,800px);margin:auto;padding-bottom:48px}
+nav,.row,.head{display:flex;flex-wrap:wrap;align-items:center;gap:9px}nav,.head{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:24px}nav b{letter-spacing:-.4px}
+p,h1,h2,h3{margin:0}h1{font:700 clamp(23px,4.2vw,33px)/1.35 Georgia,"Songti SC",serif;letter-spacing:-.4px}h2{font-size:20px}h3{font-size:16px}
+a{color:var(--blue);text-underline-offset:4px}small,.sub{font-size:14px;color:var(--mute)}.mono,time{font:600 13px/1.5 ui-monospace,monospace}
+button,input,select,textarea{font:inherit;max-width:100%;color:inherit;min-width:0}
+button,select,summary,a{cursor:pointer;touch-action:manipulation}
+button,input,textarea,select{background:var(--bg);border:1px solid var(--border);padding:8px 12px;border-radius:9px;min-height:44px}
+button,summary{font-size:14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:var(--bg)}button:disabled{opacity:.45;cursor:default}
+button.primary,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid #ca6f36;outline-offset:3px}button.flat{color:var(--blue);padding:5px 3px;background:none;border:0}
+#tools{margin-bottom:13px}#tools a,nav a{font-size:14px}
+#story{padding:clamp(18px,4vw,30px);background:var(--bg);border:1px solid var(--border);border-radius:18px}
+#when{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#when input{font:600 18px/1.4 ui-monospace,monospace;background:var(--sky);border:0}
+#range{accent-color:var(--blue);width:100%;padding:0;display:block;margin:4px 0 6px}
+#lead{display:grid;gap:12px}#lead .mono,.accent{color:var(--blue)}#lead p{font-size:17px;max-width:39em}
+#links a{font-size:14px}.label{padding:2px 9px;background:var(--sky);border-radius:4px;font-size:13px;font-weight:650}
+#links:empty,#vote:empty,#answer:empty{display:none}
+#answer{background:var(--sky);padding:12px;color:var(--ink);border-radius:9px}
+details{border-top:1px solid var(--border);margin:15px 0 0;padding:6px 0}
+summary{padding:10px 2px;font-size:16px}summary:hover{color:var(--blue)}
+#scope{margin:14px 2px;display:block}
+.entry{padding:11px 0;border-top:1px solid var(--border);display:grid;grid-template-columns:108px 1fr;gap:8px;font-size:14px}
+.entry time{line-height:1.8}.entry p{white-space:pre-line}
+textarea{width:100%;resize:vertical}input[type=text]{flex:1;width:160px}
+.box{padding:15px;background:var(--sky);border-radius:12px;margin-bottom:12px;display:grid;gap:10px}
+#evidence{margin-top:10px;padding:16px;border-radius:12px;background:var(--bg);display:grid;gap:9px}
+#cards{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:8px 0}
+#cards button{font:650 13px/1.3 ui-monospace,monospace;padding:5px 0;background:var(--sky);border:0}
+#cards .fail{color:var(--hot);background:var(--hi)}
+#cards .current{box-shadow:0 0 0 2px var(--ink)}
+#bad{color:var(--hot)}.amount{font-variant-numeric:tabular-nums}
+footer{font-size:13px;color:var(--mute);margin:25px 0}
+@media(max-width:610px){#cards{grid-template-columns:repeat(6,1fr)}#when input{width:100%;text-align:center}#when .row{display:grid;grid-template-columns:1fr 1.4fr;width:100%}nav{margin-bottom:10px}#tools{gap:6px}#lead p{font-size:16px}.entry{grid-template-columns:1fr;gap:0}#lead{gap:8px}button{padding:8px 10px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#13172a;--ink:#fff8ec;--blue:#a9c3ff;--mute:#c1c8dc;--border:#404861;--hi:#713d27;--bg:#1d2338;--sky:#293858;--hot:#ffdbad}}
+</style></head><body><main>
+<nav><b>Insider Narrative Map</b><div class="row"><a id="back" data-home hidden href="../index.html">四个项目</a><button id="lang" class="flat">English</button></div></nav>
+<div class="head" id="tools"><select id="which" aria-label="资料"></select><button class="flat" id="openImport"></button></div>
+<form class="box" id="importer" hidden>
+<h2 id="pasteTitle"></h2>
+<label for="paste" id="format"></label><textarea rows="4" id="paste"></textarea>
+<div class="row"><button class="primary" type="submit" id="use"></button><button type="button" id="sample"></button></div>
+<div class="row" id="online" hidden><input id="ticker" type="text" maxlength="12" aria-label="Ticker" placeholder="Ticker"><button type="button" id="lookup"></button></div>
+<p id="bad" role="alert"></p>
+</form>
+<section id="story">
+<div id="when"><input type="date" id="cut" aria-label="日期"><div class="row"><button id="prev"></button><button class="primary" id="next"></button></div></div>
+<input type="range" id="range" min="0" step="1" aria-label="时间">
+<div id="lead" aria-live="polite"><div class="mono" id="kicker"></div><h1 id="title"></h1><p id="facts"></p><div class="row" id="links"></div><div id="vote" class="row"></div><div id="answer"></div></div>
+</section>
+<small id="scope"></small>
+<details id="papers"><summary id="count"></summary><div id="list"></div><button id="more"></button></details>
+<details id="challenge"><summary id="cross"></summary>
+<div class="row"><button id="strict"></button><button id="tie"></button></div>
+<p id="result" aria-live="polite"></p><div id="cards"></div><div id="evidence"></div><small id="note"></small>
+</details>
+<details id="history"><summary id="record"></summary>
+<form id="keep"><label for="judgment" id="prompt"></label><div class="row"><input type="text" maxlength="380" required id="judgment"><button type="submit" id="save"></button></div></form>
+<p id="memory" aria-live="polite"></p><div id="saved"></div>
+</details>
+<div class="row" id="shareBar"><button id="copy" class="flat"></button><button id="download" class="flat"></button>
+<a data-home hidden id="watch" href="../index.html?watch=sec#watch"></a></div>
+<p id="notice" role="status"></p>
+<footer class="head"><a href="../docs/timeline.html#deals" id="archive"></a><a data-home hidden id="uncle" href="../uncle/index.html"></a><a href="https://github.com/PeachMo16/insider-narrative-map">GitHub ↗</a></footer>
+</main><script>
+'use strict'
+const db=/*DATA*/
+/*CHECK*/
+/*CORE*/
+/*UI*/
+</script></body></html>

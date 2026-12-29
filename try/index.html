@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insider Narrative Map · PeachMo16</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6f0;--ink:#242944;--blue:#304ab4;--mute:#5a6075;--border:#ccd1e1;--hi:#ffdb86;--bg:#fffefa;--sky:#e7ecfa;--hot:#954123}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+main{width:min(92%,800px);margin:auto;padding-bottom:48px}
+nav,.row,.head{display:flex;flex-wrap:wrap;align-items:center;gap:9px}nav,.head{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:24px}nav b{letter-spacing:-.4px}
+p,h1,h2,h3{margin:0}h1{font:700 clamp(23px,4.2vw,33px)/1.35 Georgia,"Songti SC",serif;letter-spacing:-.4px}h2{font-size:20px}h3{font-size:16px}
+a{color:var(--blue);text-underline-offset:4px}small,.sub{font-size:14px;color:var(--mute)}.mono,time{font:600 13px/1.5 ui-monospace,monospace}
+button,input,select,textarea{font:inherit;max-width:100%;color:inherit;min-width:0}
+button,select,summary,a{cursor:pointer;touch-action:manipulation}
+button,input,textarea,select{background:var(--bg);border:1px solid var(--border);padding:8px 12px;border-radius:9px;min-height:44px}
+button,summary{font-size:14px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:var(--bg)}button:disabled{opacity:.45;cursor:default}
+button.primary,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid #ca6f36;outline-offset:3px}button.flat{color:var(--blue);padding:5px 3px;background:none;border:0}
+#tools{margin-bottom:13px}#tools a,nav a{font-size:14px}
+#story{padding:clamp(18px,4vw,30px);background:var(--bg);border:1px solid var(--border);border-radius:18px}
+#when{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#when input{font:600 18px/1.4 ui-monospace,monospace;background:var(--sky);border:0}
+#range{accent-color:var(--blue);width:100%;padding:0;display:block;margin:4px 0 6px}
+#lead{display:grid;gap:12px}#lead .mono,.accent{color:var(--blue)}#lead p{font-size:17px;max-width:39em}
+#links a{font-size:14px}.label{padding:2px 9px;background:var(--sky);border-radius:4px;font-size:13px;font-weight:650}
+#links:empty,#vote:empty,#answer:empty{display:none}
+#answer{background:var(--sky);padding:12px;color:var(--ink);border-radius:9px}
+details{border-top:1px solid var(--border);margin:15px 0 0;padding:6px 0}
+summary{padding:10px 2px;font-size:16px}summary:hover{color:var(--blue)}
+#scope{margin:14px 2px;display:block}
+.entry{padding:11px 0;border-top:1px solid var(--border);display:grid;grid-template-columns:108px 1fr;gap:8px;font-size:14px}
+.entry time{line-height:1.8}.entry p{white-space:pre-line}
+textarea{width:100%;resize:vertical}input[type=text]{flex:1;width:160px}
+.box{padding:15px;background:var(--sky);border-radius:12px;margin-bottom:12px;display:grid;gap:10px}
+#evidence{margin-top:10px;padding:16px;border-radius:12px;background:var(--bg);display:grid;gap:9px}
+#cards{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:8px 0}
+#cards button{font:650 13px/1.3 ui-monospace,monospace;padding:5px 0;background:var(--sky);border:0}
+#cards .fail{color:var(--hot);background:var(--hi)}
+#cards .current{box-shadow:0 0 0 2px var(--ink)}
+#bad{color:var(--hot)}.amount{font-variant-numeric:tabular-nums}
+footer{font-size:13px;color:var(--mute);margin:25px 0}
+@media(max-width:610px){#cards{grid-template-columns:repeat(6,1fr)}#when input{width:100%;text-align:center}#when .row{display:grid;grid-template-columns:1fr 1.4fr;width:100%}nav{margin-bottom:10px}#tools{gap:6px}#lead p{font-size:16px}.entry{grid-template-columns:1fr;gap:0}#lead{gap:8px}button{padding:8px 10px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#13172a;--ink:#fff8ec;--blue:#a9c3ff;--mute:#c1c8dc;--border:#404861;--hi:#713d27;--bg:#1d2338;--sky:#293858;--hot:#ffdbad}}
+:root{
+  --paper:#f2eefa;--ink:#241e49;--blue:#5a3599;--mute:#67587d;--border:#cdc2df;--hi:#ffd9c9;--bg:#fffaf8;--sky:#efe5fb;--hot:#9c304d;
+  --display:"Barlow Condensed","PingFang SC","Microsoft YaHei",sans-serif
+}
+@media screen{
+  body{background:linear-gradient(180deg,#fce0d8 0,#f3e6fa 180px,var(--paper) 390px) no-repeat,var(--paper)}
+  nav{border:0;margin-bottom:4px}
+  nav b{font:700 27px/1.1 var(--display);letter-spacing:.005em;display:flex;align-items:center;gap:9px}
+  nav b::before{content:"";display:block;flex:none;width:66px;height:42px;background:var(--sprite) center/contain no-repeat}
+  nav a{font-weight:550}
+  #story{border-radius:11px;border-top:5px solid #92426b;box-shadow:0 3px 0 #cbb4dd}
+  #when input{font:700 23px/1.12 var(--display);letter-spacing:.025em;background:#ffe1d7;color:#792546;border-radius:5px}
+  button,select,input{border-radius:6px}
+  #range{accent-color:#b83961;margin-block:4px 7px}
+  #lead{gap:10px}
+  #lead .mono{font:700 16px/1.3 var(--display);letter-spacing:.09em;color:#894268}
+  #lead h1{font:700 clamp(30px,5vw,42px)/1.12 var(--display);letter-spacing:0;text-wrap:balance}
+  #lead h1:lang(zh){font-size:clamp(24px,4vw,31px);line-height:1.35}
+  #lead p{font-size:16px;line-height:1.6}
+  .entry time{font:700 17px/1.55 var(--display);letter-spacing:.024em;color:var(--blue)}
+  #cards .fail{color:#851930;background:#ffd2bb}
+  :focus-visible{outline-color:#b63e60}
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#1c1731;--ink:#fff6ee;--blue:#d5c0ff;--mute:#cac1e0;--border:#504967;--bg:#292240;--sky:#433361;--hi:#f7cdad;--hot:#ffa39e}
+  body{background:linear-gradient(180deg,#482c50 0,#2e2249 165px,var(--paper) 390px) no-repeat,var(--paper)}
+  #story{box-shadow:0 3px 0 #433058;border-top-color:#f394ad}
+  #lead .mono{color:#ffb4bd}
+  #when input{color-scheme:light}
+  #range{accent-color:#ff94ae}
+  :focus-visible{outline-color:#ffcca3}
+}
+@media(max-width:485px){nav b{font-size:22px;gap:6px}nav b::before{width:52px;height:32px}nav .row{gap:9px}nav{gap:4px;padding-block:10px}}
+
+#cards button.current:not(.fail){color:var(--ink)}
+input:not([type=range]),select,textarea{border-color:#8c769d}
+@media(prefers-color-scheme:dark){input:not([type=range]),select,textarea{border-color:#a390b4}}
+
+/* Public dates grow left to right. A rewind removes later sources. */
+.trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:4px 0 0;width:100%}
+.trail li{position:relative;padding:12px 4px 0 0}
+.trail li::before,.trail li:not(:last-child)::after{position:absolute;content:"";background:var(--blue)}
+.trail li::before{top:1px;left:0;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px var(--bg);z-index:1}
+.trail li:not(:last-child)::after{top:4px;height:2px;width:100%;left:4px}
+.trail li[aria-current]::before{background:var(--hot);border-radius:1px;transform:rotate(45deg);box-shadow:0 0 0 3px var(--hi)}
+.trail time{display:block;font:700 17px/1.4 var(--display);color:var(--mute)}
+.trail time:lang(zh){font-size:15px}
+.trail li[aria-current] time{color:var(--hot)}
+.trail li div{display:flex;flex-wrap:wrap;column-gap:10px}
+.trail a{display:inline-flex;align-items:center;min-height:32px;text-underline-offset:3px}
+@media(max-width:500px){
+  .trail{grid-template-columns:1.28fr .85fr 1fr}
+  .trail li div{column-gap:7px}
+  #links .trail a{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .trail.advance li:nth-last-child(2)::after{animation:reveal-path .32s ease-out;transform-origin:left}
+  .trail.advance li:last-child::before,.trail.advance li:last-child time,.trail.advance li:last-child div{animation:reveal-source .34s .17s ease-out both}
+  @keyframes reveal-path{from{transform:scaleX(0)}}
+  @keyframes reveal-source{from{opacity:0;translate:0 4px}to{opacity:1;translate:0}}
+}
+
+/* Original PeachMo16 pixel sprite. */
+:root{--sprite:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xOSAtMiA5MSA0NSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBzdHJva2U9IiNmOWE0YWMiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTQ5IDM0aDE0di02aDZ2LTloLTN2LTNoLTQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZmlsbD0iIzEwMWMzZCIgZD0iTTE0IDExaDI4djVoOHY3aDR2MTJoLTR2NEg4di0zSDNWMjRoNnYtN2g1eiIvPgo8cGF0aCBmaWxsPSIjYWViZWRmIiBkPSJNMTUgMTNoMjZ2NGg3djZoNHYxMUg4di0zSDV2LTZoNXYtN2g1eiIvPgo8cGF0aCBmaWxsPSIjZTVlYWZiIiBkPSJNNiAyOWgyMnY0aDd2M0g4di0zSDZ6TTE3IDFoMTJ2M2g0djEyaC00djNIMTd2LTNoLTRWNGg0eiIvPgo8cGF0aCBmaWxsPSIjZmNhNGE5IiBkPSJNMTggNWgxMHY5SDE4ek0yIDI1aDV2NEgyek0xNiAzNWg3djNoLTd6TTM5IDM1aDd2M2gtN3oiLz4KPHBhdGggZmlsbD0iIzAwMTEyZiIgZD0iTTE0IDIxaDR2NWgtNHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTQgMjFoMnYyaC0yeiIvPgo8cGF0aCBmaWxsPSIjZjliNTVlIiBkPSJNNCAyOGg0djZoNnY2aC03di02SDR6Ii8+PGNpcmNsZSBjeD0iLTMiIGN5PSIyMSIgcj0iMTIiIGZpbGw9IiMyNTRhYWYiIHN0cm9rZT0iI2ZmYmQ3NSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIHN0cm9rZT0iI2E0ZmZkZiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNLTEwIDIwdi00aDN2LTJoMyIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==")}
+
+/* @fontsource/barlow-condensed 6.0.1 · latin-700-normal.woff2
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("data:font/woff2;base64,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") format("woff2")}
+</style></head><body><main>
+<nav><b>Insider Narrative Map</b><div class="row"><a id="back" data-home hidden href="../index.html">四个项目</a><button id="lang" class="flat">English</button></div></nav>
+<div class="head" id="tools"><select id="which" aria-label="资料"></select><button class="flat" id="openImport"></button></div>
+<form class="box" id="importer" hidden>
+<h2 id="pasteTitle"></h2>
+<label for="paste" id="format"></label><textarea rows="4" id="paste"></textarea>
+<div class="row"><button class="primary" type="submit" id="use"></button><button type="button" id="sample"></button></div>
+<div class="row" id="online" hidden><input id="ticker" type="text" maxlength="12" aria-label="Ticker" placeholder="Ticker"><button type="button" id="lookup"></button></div>
+<p id="bad" role="alert"></p>
+</form>
+<section id="story">
+<div id="when"><input type="date" id="cut" aria-label="日期"><div class="row"><button id="prev"></button><button class="primary" id="next"></button></div></div>
+<input type="range" id="range" min="0" step="1" aria-label="时间">
+<div id="lead" aria-live="polite"><div class="mono" id="kicker"></div><h1 id="title"></h1><p id="facts"></p><div class="row" id="links"></div><div id="vote" class="row"></div><div id="answer"></div></div>
+</section>
+<small id="scope"></small>
+<details id="papers"><summary id="count"></summary><div id="list"></div><button id="more"></button></details>
+<details id="challenge"><summary id="cross"></summary>
+<div class="row"><button id="strict"></button><button id="tie"></button></div>
+<p id="result" aria-live="polite"></p><div id="cards"></div><div id="evidence"></div><small id="note"></small>
+</details>
+<details id="history"><summary id="record"></summary>
+<form id="keep"><label for="judgment" id="prompt"></label><div class="row"><input type="text" maxlength="380" required id="judgment"><button type="submit" id="save"></button></div></form>
+<p id="memory" aria-live="polite"></p><div id="saved"></div>
+</details>
+<div class="row" id="shareBar"><button id="copy" class="flat"></button><button id="download" class="flat"></button>
+<a data-home hidden id="watch" href="../index.html?watch=sec#watch"></a></div>
+<p id="notice" role="status"></p>
+<footer class="head"><a href="../docs/timeline.html#deals" id="archive"></a><a data-home hidden id="uncle" href="../uncle/index.html"></a><a href="https://github.com/PeachMo16/insider-narrative-map">GitHub ↗</a></footer>
+</main><script>
+'use strict'
+const db={"docs":[{"kind":"4","day":"2025-03-25","title":"Huang Yuping","url":"https://www.sec.gov/Archives/edgar/data/1758009/000101376225002360/xslF345X05/ownership.xml","rows":[{"date":"2025-03-25","code":"S","basis":"D","balance":24051256,"delta":-200000}],"accession":"0001013762-25-002360"},{"kind":"4","day":"2025-05-20","title":"Huang Yuping","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025046137/xslF345X05/ownership.xml","rows":[{"date":"2025-05-19","code":"S","basis":"D","balance":21236906,"delta":-500000}],"accession":"0001213900-25-046137"},{"kind":"4","day":"2025-05-20","title":"Shabani Javad","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025046135/xslF345X05/ownership.xml","rows":[{"date":"2025-05-19","code":"S","basis":"D","balance":0,"delta":-39973}],"accession":"0001213900-25-046135"},{"kind":"4","day":"2025-06-11","title":"Boehmler Christopher","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025053571/xslF345X05/ownership.xml","rows":[{"date":"2025-06-09","code":"S","basis":"D","balance":227739,"delta":-92271},{"date":"2025-06-10","code":"S","basis":"D","balance":131060,"delta":-96679},{"date":"2025-06-11","code":"S","basis":"D","balance":47565,"delta":-83495}],"accession":"0001213900-25-053571"},{"kind":"4","day":"2025-06-11","title":"Turmelle Michael C","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025053554/xslF345X05/ownership.xml","rows":[{"date":"2025-06-03","code":"M","basis":"D","balance":80246,"delta":80246},{"date":"2025-06-03","code":"M","basis":"D","balance":120740,"delta":120740},{"date":"2025-06-09","code":"S","basis":"D","balance":0,"delta":-200986}],"accession":"0001213900-25-053554"},{"kind":"4","day":"2025-06-16","title":"Boehmler Christopher","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025054931/xslF345X05/ownership.xml","rows":[{"date":"2025-06-12","code":"S","basis":"D","balance":0,"delta":-46440},{"date":"2025-06-13","code":"M","basis":"D","balance":77114,"delta":77114},{"date":"2025-06-13","code":"M","basis":"D","balance":84609,"delta":7495},{"date":"2025-06-13","code":"M","basis":"D","balance":270328,"delta":185719},{"date":"2025-06-13","code":"M","basis":"D","balance":328838,"delta":58510},{"date":"2025-06-13","code":"M","basis":"D","balance":351152,"delta":22314}],"accession":"0001213900-25-054931"},{"kind":"4","day":"2025-09-04","title":"Dianat Pouya","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025084570/xslF345X05/ownership.xml","rows":[{"date":"2025-08-18","code":"M","basis":"D","balance":17175,"delta":17175},{"date":"2025-08-25","code":"S","basis":"D","balance":0,"delta":-17175}],"accession":"0001213900-25-084570"},{"kind":"4","day":"2025-09-05","title":"Huang Yuping","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025085204/xslF345X05/ownership.xml","rows":[{"date":"2025-09-04","code":"S","basis":"D","balance":21287718,"delta":-1000000}],"accession":"0001213900-25-085204"},{"kind":"4","day":"2025-09-08","title":"Shabani Javad","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025085779/xslF345X05/ownership.xml","rows":[{"date":"2025-08-18","code":"M","basis":"D","balance":37474,"delta":37474},{"date":"2025-09-05","code":"S","basis":"D","balance":17474,"delta":-20000},{"date":"2025-09-08","code":"S","basis":"D","balance":0,"delta":-17474}],"accession":"0001213900-25-085779"},{"kind":"4","day":"2025-09-17","title":"Fagenson Robert B","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025088596/xslF345X05/ownership.xml","rows":[{"date":"2025-09-09","code":"S","basis":"I","balance":85000,"delta":-15000},{"date":"2025-09-10","code":"S","basis":"I","balance":50000,"delta":-35000},{"date":"2025-09-11","code":"S","basis":"I","balance":20000,"delta":-30000},{"date":"2025-09-12","code":"S","basis":"I","balance":5000,"delta":-15000},{"date":"2025-09-15","code":"S","basis":"I","balance":0,"delta":-5000}],"accession":"0001213900-25-088596"},{"kind":"deal","day":"2025-12-15","title":"LSI","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025121746/ea0269686ex99-1_quantum.htm"},{"kind":"4","day":"2026-01-12","title":"Begliarbekov Milan","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026003567/xslF345X05/ownership.xml","rows":[{"date":"2025-12-31","code":"A","basis":"D","balance":27100,"delta":13550},{"date":"2026-01-07","code":"S","basis":"D","balance":24240,"delta":-2860}],"accession":"0001213900-26-003567"},{"kind":"news","day":"2026-02-02","title":"LSI","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026011452/ea027538301ex99-1_quantum.htm"},{"kind":"8-K","day":"2026-02-03","title":"LSI","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026011452/ea0275383-8k_quantum.htm","closed":"2026-02-02"},{"kind":"news","day":"2026-03-05","title":"NuCrypt","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026023896/ea028013801ex99-1.htm"},{"kind":"8-K","day":"2026-03-05","title":"NuCrypt","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026023896/ea0280138-8k_quantum.htm"},{"kind":"4","day":"2026-03-11","title":"Roberts Christopher Bruce","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026026432/xslF345X05/ownership.xml","rows":[{"date":"2026-03-10","code":"M","basis":"D","balance":1201300,"delta":400000},{"date":"2026-03-10","code":"S","basis":"D","balance":1132398,"delta":-68902},{"date":"2026-03-11","code":"S","basis":"D","balance":1123038,"delta":-9360}],"accession":"0001213900-26-026432"},{"kind":"10-Q","day":"2026-05-11","title":"Q1","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026054473/ea0289133-10q_quantum.htm","closes":{"NuCrypt":"2026-03-04"},"total":"3.7","fromDeals":"3.5"},{"kind":"news","day":"2026-06-23","title":"NHanced","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026070872/ea029546601ex99-1.htm"},{"kind":"8-K","day":"2026-06-23","title":"NHanced","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026070872/ea0295466-8k_quantum.htm","closed":"2026-06-22"},{"kind":"10-Q","day":"2026-08-10","title":"Q2","url":"https://www.sec.gov/Archives/edgar/data/1758009/000162828026055218/qubt-20260630.htm","closes":{},"total":"5.6","fromDeals":"5.1"},{"kind":"10-Q","day":"2026-11-09","title":"Q3","url":"https://www.sec.gov/Archives/edgar/data/1758009/000162828026072119/qubt-20260930.htm","closes":{},"total":"9.5","fromDeals":"8.8"}],"indexes":{"RGTI":["1838359",[["2024-01-31","4","0001415889-24-002060",""],["2024-02-02","4","0001415889-24-002300",""],["2024-02-05","8-K","0001193125-24-024075","2.02,3.02,8.01"],["2024-02-13","4","0001415889-24-003538",""],["2024-02-15","8-K","0001193125-24-037531","3.02"],["2024-02-21","4","0001415889-24-004644",""],["2024-02-23","8-K","0001193125-24-044522","5.02"],["2024-02-29","4","0001415889-24-005861",""],["2024-03-05","4","0001415889-24-006591",""],["2024-03-14","8-K","0001558370-24-003232","2.02,9.01"],["2024-03-14","10-K","0001558370-24-003234",""],["2024-03-15","8-K","0001193125-24-068618","1.01,9.01"],["2024-03-18","4","0001415889-24-008315",""],["2024-03-18","4","0001415889-24-008318",""],["2024-03-18","4","0001415889-24-008321",""],["2024-04-29","DEF 14A","0001558370-24-006104",""],["2024-05-09","8-K","0001558370-24-007600","2.02,9.01"],["2024-05-09","10-Q","0001558370-24-007606",""],["2024-05-14","4","0001415889-24-013161",""],["2024-05-14","4","0001415889-24-013163",""],["2024-06-20","4","0001415889-24-017612",""],["2024-06-20","4","0001415889-24-017613",""],["2024-06-20","4","0001415889-24-017614",""],["2024-06-20","4","0001415889-24-017615",""],["2024-06-20","4","0001415889-24-017616",""],["2024-06-20","4","0001415889-24-017617",""],["2024-06-20","8-K","0001193125-24-164462","5.07"],["2024-06-24","8-K","0001193125-24-166321","1.01,2.03,9.01"],["2024-06-25","4","0001415889-24-018138",""],["2024-07-16","4","0001415889-24-019585",""],["2024-08-08","8-K","0001558370-24-011592","2.02,9.01"],["2024-08-08","10-Q","0001558370-24-011594",""],["2024-08-12","4","0001415889-24-021091",""],["2024-08-14","4","0001415889-24-021288",""],["2024-08-14","4","0001415889-24-021289",""],["2024-09-10","4","0001415889-24-023129",""],["2024-09-12","4","0001415889-24-023287",""],["2024-09-17","8-K","0001104659-24-100682","3.01"],["2024-09-17","4","0001415889-24-023533",""],["2024-09-24","8-K","0001104659-24-102448","8.01,9.01"],["2024-11-05","8-K","0001104659-24-113974","8.01"],["2024-11-08","8-K","0001104659-24-115852","5.02,9.01"],["2024-11-12","8-K","0001558370-24-015138","2.02,9.01"],["2024-11-12","10-Q","0001558370-24-015139",""],["2024-11-12","4","0000950170-24-125879",""],["2024-11-15","4","0001415889-24-026954",""],["2024-11-15","4","0001415889-24-026956",""],["2024-11-15","4","0001415889-24-026983",""],["2024-11-18","4","0001415889-24-027075",""],["2024-11-18","4","0000950170-24-128204",""],["2024-11-19","SC 13D/A","0001193125-24-261868",""],["2024-11-25","8-K","0001104659-24-122383","7.01,8.01,9.01"],["2024-11-25","4","0001415889-24-027667",""],["2024-11-27","8-K","0001104659-24-123435","1.01,9.01"],["2024-11-27","SC 13D/A","0001193125-24-267168",""],["2024-12-06","4","0001415889-24-028493",""],["2024-12-09","8-K","0001104659-24-126796","1.02"],["2024-12-09","4","0001415889-24-028689",""],["2024-12-11","4","0001415889-24-028959",""],["2024-12-13","4","0001415889-24-029293",""],["2025-02-28","8-K","0001104659-25-018599","1.01,7.01,9.01"],["2025-02-28","8-K","0001104659-25-019121","5.02"],["2025-02-28","8-K","0001104659-25-019199","7.01"],["2025-03-05","8-K","0001558370-25-002254","2.02,9.01"],["2025-03-07","10-K","0001558370-25-002499",""],["2025-03-11","4","0001062993-25-005156",""],["2025-03-11","4","0001062993-25-005157",""],["2025-03-12","4","0001062993-25-005249",""],["2025-03-14","4","0001062993-25-005484",""],["2025-03-28","8-K","0001104659-25-029365","5.02"],["2025-04-25","DEF 14A","0001104659-25-038956",""],["2025-05-12","8-K","0001558370-25-007372","2.02,9.01"],["2025-05-12","10-Q","0001558370-25-007375",""],["2025-05-21","4","0001062993-25-009987",""],["2025-05-21","4","0001062993-25-009994",""],["2025-05-22","4","0001062993-25-010090",""],["2025-05-30","8-K","0001104659-25-054408","1.01,9.01"],["2025-06-11","8-K","0001104659-25-058395","7.01,8.01,9.01"],["2025-06-11","8-K","0001104659-25-058530","5.07"],["2025-06-11","4","0001062993-25-011394",""],["2025-06-11","4","0001062993-25-011395",""],["2025-06-11","4","0001062993-25-011396",""],["2025-06-11","4","0001062993-25-011397",""],["2025-06-11","4","0001062993-25-011398",""],["2025-06-12","4","0001062993-25-011525",""],["2025-06-12","4","0001062993-25-011526",""],["2025-07-17","4","0001062993-25-012965",""],["2025-07-17","4","0001062993-25-012966",""],["2025-07-18","8-K","0001104659-25-068842","8.01"],["2025-07-18","4","0001062993-25-012997",""],["2025-08-12","8-K","0001558370-25-011219","2.02,9.01"],["2025-08-12","8-K","0001104659-25-076835","7.01"],["2025-08-12","10-Q","0001558370-25-011224",""],["2025-08-15","4","0001062993-25-014517",""],["2025-08-15","4","0001062993-25-014518",""],["2025-08-20","4","0001062993-25-014764",""],["2025-08-20","4","0001062993-25-014765",""],["2025-09-02","8-K","0001104659-25-086095","7.01,8.01,9.01"],["2025-09-10","4","0001062993-25-015496",""],["2025-09-15","4","0001123292-25-000434",""],["2025-09-15","4","0001123292-25-000435",""],["2025-09-15","4","0001123292-25-000436",""],["2025-09-15","4","0001123292-25-000438",""],["2025-09-18","4","0001123292-25-000450",""],["2025-09-22","4","0001123292-25-000456",""],["2025-10-17","4","0001123292-25-000568",""],["2025-11-10","8-K","0001104659-25-109129","2.02,9.01"],["2025-11-10","10-Q","0001104659-25-109141",""],["2025-11-21","4","0001123292-25-000666",""],["2025-11-21","4","0001123292-25-000667",""],["2025-12-10","4","0001123292-25-000731",""],["2026-01-05","4","0001123292-26-000023",""],["2026-01-09","8-K","0001104659-26-002328","7.01,8.01,9.01"],["2026-01-20","8-K","0001104659-26-004828","7.01,9.01"],["2026-02-10","4","0001123292-26-000132",""],["2026-03-04","8-K","0001104659-26-023446","2.02,9.01"],["2026-03-04","10-K","0001104659-26-023454",""],["2026-03-11","4","0001123292-26-000401",""],["2026-03-11","4","0001123292-26-000402",""],["2026-03-11","4","0001123292-26-000403",""],["2026-03-20","8-K","0001104659-26-032720","5.02"],["2026-04-07","8-K","0001104659-26-040377","7.01,8.01,9.01"],["2026-04-21","8-K","0001104659-26-045994","1.01,9.01"],["2026-04-24","DEF 14A","0001104659-26-048555",""],["2026-05-11","8-K","0001104659-26-058635","2.02,9.01"],["2026-05-11","10-Q","0001104659-26-058641",""],["2026-05-21","8-K","0001104659-26-064861","3.02,7.01,8.01,9.01"],["2026-05-22","4","0001123292-26-000720",""],["2026-05-26","4","0001123292-26-000744",""],["2026-05-26","4","0001123292-26-000745",""],["2026-06-01","4","0001123292-26-000776",""],["2026-06-01","4","0001123292-26-000777",""],["2026-06-03","4","0001123292-26-000801",""],["2026-06-10","4","0001123292-26-000852",""],["2026-06-10","4","0001123292-26-000853",""],["2026-06-10","4","0001123292-26-000854",""],["2026-06-10","4","0001123292-26-000855",""],["2026-06-11","8-K","0001104659-26-072623","5.07"],["2026-06-16","4","0001123292-26-000874",""],["2026-06-22","4","0001123292-26-000916",""],["2026-08-06","8-K","0001104659-26-091979","2.02,9.01"],["2026-08-06","10-Q","0001104659-26-091993",""],["2026-08-20","8-K","0001104659-26-098877","5.02,7.01,8.01,9.01"],["2026-08-20","8-K","0001104659-26-098999","5.02"],["2026-08-20","4","0001123292-26-001151",""],["2026-08-20","4","0001123292-26-001152",""],["2026-08-20","4","0001123292-26-001153",""]]],"GOOG":["1652044",[["2024-01-02","4","0001209191-24-000150",""],["2024-01-03","4","0001209191-24-000278",""],["2024-01-04","4","0001209191-24-000683",""],["2024-01-04","4","0001209191-24-000702",""],["2024-01-10","4","0001209191-24-001401",""],["2024-01-12","4","0001209191-24-001498",""],["2024-01-17","4","0001209191-24-001796",""],["2024-01-26","4","0001209191-24-002324",""],["2024-01-30","8-K","0001652044-24-000014","2.02,9.01"],["2024-01-30","4","0001209191-24-002451",""],["2024-01-31","10-K","0001652044-24-000022",""],["2024-02-01","4","0001209191-24-002588",""],["2024-02-08","8-K","0001652044-24-000032","8.01,9.01"],["2024-02-08","4","0001209191-24-002998",""],["2024-02-09","4","0001209191-24-003059",""],["2024-02-09","4","0001209191-24-003063",""],["2024-02-09","4","0001209191-24-003065",""],["2024-02-09","4","0001209191-24-003067",""],["2024-02-13","4","0001209191-24-003209",""],["2024-02-13","4","0001209191-24-003227",""],["2024-02-22","4","0001209191-24-003823",""],["2024-02-22","4","0001209191-24-003845",""],["2024-02-23","4","0001209191-24-003905",""],["2024-02-27","4","0001209191-24-004023",""],["2024-02-29","4","0001209191-24-004133",""],["2024-03-04","4","0001209191-24-004226",""],["2024-03-06","4","0001209191-24-004611",""],["2024-03-08","4","0001209191-24-004707",""],["2024-03-08","4","0001209191-24-004710",""],["2024-03-12","4","0001209191-24-004784",""],["2024-03-19","4","0001209191-24-004957",""],["2024-03-20","4","0001209191-24-005015",""],["2024-03-26","4","0001209191-24-005083",""],["2024-03-26","4","0001209191-24-005086",""],["2024-03-26","4","0001209191-24-005090",""],["2024-03-26","4","0001209191-24-005092",""],["2024-03-26","4","0001209191-24-005094",""],["2024-03-26","4","0001209191-24-005096",""],["2024-03-29","4","0001209191-24-005132",""],["2024-03-29","4","0001209191-24-005134",""],["2024-04-02","4","0001209191-24-005187",""],["2024-04-02","4","0001209191-24-005189",""],["2024-04-02","4","0001209191-24-005191",""],["2024-04-04","4","0001209191-24-005228",""],["2024-04-15","4","0001209191-24-005305",""],["2024-04-17","4","0001209191-24-005330",""],["2024-04-25","8-K","0001652044-24-000047","2.02,8.01,9.01"],["2024-04-26","10-Q","0001652044-24-000053",""],["2024-04-26","DEF 14A","0001308179-24-000612",""],["2024-04-26","4","0001209191-24-005392",""],["2024-04-26","4","0001209191-24-005394",""],["2024-04-30","4","0001209191-24-005437",""],["2024-05-01","4","0001209191-24-005457",""],["2024-05-03","4","0001209191-24-005499",""],["2024-05-03","4","0001209191-24-005501",""],["2024-05-03","4","0001209191-24-005503",""],["2024-05-03","4","0001209191-24-005506",""],["2024-05-13","4","0001209191-24-005630",""],["2024-05-14","4","0001209191-24-005640",""],["2024-05-15","4","0001209191-24-005652",""],["2024-05-29","4","0001209191-24-005762",""],["2024-06-03","4","0001209191-24-005786",""],["2024-06-03","4","0001209191-24-005788",""],["2024-06-05","8-K","0001193125-24-154725","5.02,9.01"],["2024-06-05","4","0001209191-24-005809",""],["2024-06-07","8-K","0001193125-24-157498","5.02,9.01"],["2024-06-12","4","0001209191-24-005854",""],["2024-06-13","8-K","0001193125-24-160721","5.07"],["2024-06-18","4","0001209191-24-005872",""],["2024-06-18","4","0001209191-24-005882",""],["2024-06-18","4","0001209191-24-005885",""],["2024-06-18","4","0001209191-24-005887",""],["2024-06-18","4","0001209191-24-005889",""],["2024-06-18","4","0001209191-24-005891",""],["2024-06-18","4","0001209191-24-005893",""],["2024-06-18","4","0001209191-24-005895",""],["2024-06-18","4","0001209191-24-005897",""],["2024-06-18","4","0001209191-24-005899",""],["2024-06-18","4","0001209191-24-005901",""],["2024-06-18","4","0001209191-24-005903",""],["2024-06-18","4","0001209191-24-005905",""],["2024-06-21","4","0000950170-24-076275",""],["2024-06-26","8-K","0001193125-24-168745","8.01,9.01"],["2024-06-26","4","0000950170-24-078083",""],["2024-06-26","4","0000950170-24-078107",""],["2024-06-27","4","0000950170-24-078388",""],["2024-06-27","4","0000950170-24-078601",""],["2024-06-27","4","0000950170-24-078628",""],["2024-06-27","4","0000950170-24-078703",""],["2024-07-02","4","0000950170-24-080252",""],["2024-07-02","4","0000950170-24-080932",""],["2024-07-03","4","0000950170-24-081571",""],["2024-07-05","4","0000950170-24-081819",""],["2024-07-05","4","0000950170-24-081827",""],["2024-07-05","4","0000950170-24-081905",""],["2024-07-05","4","0000950170-24-081909",""],["2024-07-05","4","0000950170-24-081911",""],["2024-07-05","4","0000950170-24-081914",""],["2024-07-05","4","0000950170-24-081916",""],["2024-07-16","4","0000950170-24-084027",""],["2024-07-18","4","0000950170-24-084634",""],["2024-07-23","8-K","0001652044-24-000076","2.02,8.01,9.01"],["2024-07-24","10-Q","0001652044-24-000079",""],["2024-07-26","4","0000950170-24-087025",""],["2024-07-26","4","0000950170-24-087040",""],["2024-07-30","4","0000950170-24-088112",""],["2024-08-02","4","0000950170-24-090220",""],["2024-08-06","8-K","0001652044-24-000085","8.01"],["2024-08-07","4","0000950170-24-093141",""],["2024-08-09","4","0000950170-24-094779",""],["2024-08-12","4","0000950170-24-095703",""],["2024-08-16","4","0000950170-24-098138",""],["2024-08-19","4","0000950170-24-098822",""],["2024-08-21","4","0000950170-24-099613",""],["2024-08-27","4","0000950170-24-101168",""],["2024-09-03","4","0000950170-24-102976",""],["2024-09-05","4","0000950170-24-103909",""],["2024-09-05","4","0000950170-24-104145",""],["2024-09-06","4","0000950170-24-104325",""],["2024-09-10","4","0000950170-24-105252",""],["2024-09-16","4","0000950170-24-106720",""],["2024-09-17","4","0000950170-24-107513",""],["2024-09-17","4","0000950170-24-107535",""],["2024-09-17","4","0000950170-24-107567",""],["2024-09-18","4","0000950170-24-107646",""],["2024-09-18","4","0000950170-24-107649",""],["2024-09-18","4","0000950170-24-107653",""],["2024-09-18","4","0000950170-24-107669",""],["2024-09-18","4","0000950170-24-107673",""],["2024-09-18","4","0000950170-24-107680",""],["2024-09-18","4","0000950170-24-107702",""],["2024-09-18","4","0000950170-24-107836",""],["2024-09-18","4","0000950170-24-107867",""],["2024-09-18","4","0000950170-24-107901",""],["2024-09-18","4","0000950170-24-107927",""],["2024-09-18","4","0000950170-24-107936",""],["2024-09-24","8-K","0001652044-24-000097","8.01,9.01"],["2024-09-24","4","0000950170-24-109142",""],["2024-09-26","4","0000950170-24-109725",""],["2024-09-26","4","0000950170-24-109735",""],["2024-09-26","4","0000950170-24-109740",""],["2024-09-27","4","0000950170-24-109916",""],["2024-09-27","4","0000950170-24-109952",""],["2024-09-27","4","0000950170-24-110028",""],["2024-09-27","4","0000950170-24-110107",""],["2024-09-30","4","0000950170-24-110479",""],["2024-10-02","4","0000950170-24-111510",""],["2024-10-02","4","0000950170-24-111591",""],["2024-10-15","4","0000950170-24-114761",""],["2024-10-15","4","0000950170-24-114771",""],["2024-10-15","4","0000950170-24-114821",""],["2024-10-16","4","0000950170-24-115045",""],["2024-10-17","8-K","0001193125-24-238769","5.02"],["2024-10-28","4","0000950170-24-117861",""],["2024-10-29","8-K","0001652044-24-000115","2.02,8.01,9.01"],["2024-10-30","10-Q","0001652044-24-000118",""],["2024-11-01","4","0000950170-24-119905",""],["2024-11-04","4","0000950170-24-121038",""],["2024-11-04","4","0000950170-24-121043",""],["2024-11-06","4","0000950170-24-122606",""],["2024-11-07","4","0000950170-24-123574",""],["2024-11-12","4","0000950170-24-125682",""],["2024-11-18","4","0000950170-24-127970",""],["2024-11-21","4","0000950170-24-129767",""],["2024-11-26","4","0000950170-24-131189",""],["2024-11-26","4","0000950170-24-131196",""],["2024-12-02","4","0000950170-24-132320",""],["2024-12-02","4","0000950170-24-132343",""],["2024-12-02","4","0000950170-24-132408",""],["2024-12-04","4","0000950170-24-133433",""],["2024-12-10","4","0000950170-24-135152",""],["2024-12-13","4","0000950170-24-136302",""],["2024-12-17","4","0000950170-24-137542",""],["2024-12-17","4","0000950170-24-137549",""],["2024-12-17","4","0000950170-24-137554",""],["2024-12-17","4","0000950170-24-137560",""],["2024-12-17","4","0000950170-24-137572",""],["2024-12-18","4","0000950170-24-137690",""],["2024-12-18","4","0000950170-24-137696",""],["2024-12-18","4","0000950170-24-137741",""],["2024-12-18","4","0000950170-24-138032",""],["2024-12-18","4","0000950170-24-138047",""],["2024-12-18","4","0000950170-24-138071",""],["2024-12-18","4","0000950170-24-138084",""],["2024-12-18","4","0000950170-24-138126",""],["2024-12-27","4","0000950170-24-140850",""],["2024-12-27","4","0000950170-24-140860",""],["2024-12-27","4","0000950170-24-140868",""],["2024-12-27","4","0000950170-24-140876",""],["2024-12-27","4","0000950170-24-140879",""],["2024-12-27","4","0000950170-24-140885",""],["2025-01-02","4","0000950170-25-000278",""],["2025-01-02","4","0000950170-25-000324",""],["2025-01-03","4","0000950170-25-000947",""],["2025-01-10","4","0000950170-25-004285",""],["2025-01-10","4","0000950170-25-004312",""],["2025-01-10","4","0000950170-25-004355",""],["2025-01-13","4","0000950170-25-004989",""],["2025-01-15","4","0000950170-25-005957",""],["2025-01-24","4","0000950170-25-008968",""],["2025-01-28","4","0000950170-25-010076",""],["2025-01-30","4","0000950170-25-010987",""],["2025-01-31","4","0000950170-25-011901",""],["2025-02-03","4","0000950170-25-012415",""],["2025-02-04","8-K","0001652044-25-000010","2.02,8.01,9.01"],["2025-02-05","10-K","0001652044-25-000014",""],["2025-02-13","4","0001415889-25-003895",""],["2025-02-19","4","0000950170-25-022825",""],["2025-02-19","4","0000950170-25-022933",""],["2025-02-20","4","0000950170-25-023879",""],["2025-02-21","4","0000950170-25-025147",""],["2025-02-26","4","0000950170-25-028107",""],["2025-02-26","4","0000950170-25-028131",""],["2025-02-28","4","0000950170-25-029764",""],["2025-03-03","4","0000950170-25-031172",""],["2025-03-07","4","0000950170-25-035540",""],["2025-03-07","4","0000950170-25-035576",""],["2025-03-07","4","0000950170-25-035587",""],["2025-03-07","4","0000950170-25-035608",""],["2025-03-07","4","0000950170-25-035624",""],["2025-03-13","4","0000950170-25-038976",""],["2025-03-18","8-K","0001652044-25-000027","7.01,8.01"],["2025-03-18","4","0000950170-25-041543",""],["2025-03-18","4","0000950170-25-041566",""],["2025-03-19","4","0000950170-25-041829",""],["2025-03-19","4","0000950170-25-041834",""],["2025-03-19","4","0000950170-25-041836",""],["2025-03-19","4","0000950170-25-041841",""],["2025-03-19","4","0000950170-25-041851",""],["2025-03-19","4","0000950170-25-041857",""],["2025-03-19","4","0000950170-25-041911",""],["2025-03-19","4","0000950170-25-041948",""],["2025-03-19","4","0000950170-25-042088",""],["2025-03-19","4","0000950170-25-042158",""],["2025-03-19","4","0000950170-25-042199",""],["2025-03-26","4","0000950170-25-045574",""],["2025-03-26","4","0000950170-25-045596",""],["2025-03-27","4","0000950170-25-045982",""],["2025-03-27","4","0000950170-25-046023",""],["2025-03-27","4","0000950170-25-046216",""],["2025-03-27","4","0000950170-25-046258",""],["2025-03-31","4","0000950170-25-047807",""],["2025-03-31","4","0000950170-25-047884",""],["2025-04-01","4","0000950170-25-048755",""],["2025-04-04","4","0000950170-25-051206",""],["2025-04-14","4","0000950170-25-053784",""],["2025-04-18","8-K","0001652044-25-000033","8.01"],["2025-04-18","4","0000950170-25-055829",""],["2025-04-24","8-K","0001652044-25-000040","2.02,8.01,9.01"],["2025-04-25","10-Q","0001652044-25-000043",""],["2025-04-25","DEF 14A","0001308179-25-000511",""],["2025-04-29","4","0000950170-25-060426",""],["2025-04-29","4","0000950170-25-060465",""],["2025-05-01","8-K","0001193125-25-110020","8.01,9.01"],["2025-05-01","4","0000950170-25-061986",""],["2025-05-06","8-K","0001193125-25-113864","8.01,9.01"],["2025-05-09","4","0000950170-25-068322",""],["2025-05-15","4","0000950170-25-072605",""],["2025-05-19","4","0001415889-25-013728",""],["2025-05-21","4","0000950170-25-075820",""],["2025-05-23","4","0000950170-25-077083",""],["2025-05-23","4","0000950170-25-077118",""],["2025-05-23","4","0000950170-25-077129",""],["2025-05-28","4","0000950170-25-078530",""],["2025-06-02","4","0000950170-25-080442",""],["2025-06-04","4","0000950170-25-081829",""],["2025-06-12","8-K","0001193125-25-139948","5.07"],["2025-06-17","4","0000950170-25-087366",""],["2025-06-17","4","0000950170-25-087578",""],["2025-06-18","4","0000950170-25-087985",""],["2025-06-18","4","0000950170-25-087988",""],["2025-06-18","4","0000950170-25-087990",""],["2025-06-18","4","0000950170-25-088011",""],["2025-06-18","4","0000950170-25-088013",""],["2025-06-18","4","0000950170-25-088015",""],["2025-06-18","4","0000950170-25-088017",""],["2025-06-18","4","0000950170-25-088020",""],["2025-06-18","4","0000950170-25-088023",""],["2025-06-18","4","0000950170-25-088027",""],["2025-06-18","4","0000950170-25-088033",""],["2025-06-20","4","0000950170-25-088597",""],["2025-06-27","4","0000950170-25-090957",""],["2025-06-27","4","0000950170-25-090965",""],["2025-06-27","4","0000950170-25-090969",""],["2025-06-27","4","0000950170-25-090982",""],["2025-06-27","4","0000950170-25-090996",""],["2025-06-27","4","0000950170-25-091012",""],["2025-06-30","4","0000950170-25-091830",""],["2025-07-03","4","0000950170-25-094067",""],["2025-07-11","4","0000950170-25-095419",""],["2025-07-11","4","0000950170-25-095421",""],["2025-07-11","4","0000950170-25-095423",""],["2025-07-11","4","0000950170-25-095425",""],["2025-07-11","4","0000950170-25-095427",""],["2025-07-11","4","0000950170-25-095429",""],["2025-07-11","4","0000950170-25-095431",""],["2025-07-16","4","0000950170-25-096392",""],["2025-07-17","4","0000950170-25-096682",""],["2025-07-18","8-K","0001193125-25-161225","8.01,9.01"],["2025-07-21","4","0000950170-25-097289",""],["2025-07-23","8-K","0001652044-25-000056","2.02,8.01,9.01"],["2025-07-24","10-Q","0001652044-25-000062",""],["2025-07-28","4","0001415889-25-020384",""],["2025-07-28","4","0000950170-25-099314",""],["2025-07-31","4","0000950170-25-101085",""],["2025-08-05","4","0001415889-25-021025",""],["2025-08-06","4","0000950170-25-104177",""],["2025-08-06","4","0000950170-25-104305",""],["2025-08-07","4","0000950170-25-105288",""],["2025-08-11","4","0000950170-25-106731",""],["2025-08-14","4","0000950170-25-109103",""],["2025-08-18","4","0000950170-25-109713",""],["2025-08-21","4","0000950170-25-110749",""],["2025-08-21","4/A","0000950170-25-110753",""],["2025-08-26","4","0000950170-25-111530",""],["2025-08-29","4","0000950170-25-112319",""],["2025-08-29","4/A","0000950170-25-112321",""],["2025-09-03","8-K","0001652044-25-000067","8.01"],["2025-09-05","8-K","0001652044-25-000074","8.01"],["2025-09-05","4","0000950170-25-113278",""],["2025-09-16","4","0001193125-25-205274",""],["2025-09-16","4","0001193125-25-205278",""],["2025-09-17","4","0001193125-25-206510",""],["2025-09-17","4","0001193125-25-206518",""],["2025-09-17","4","0001193125-25-206564",""],["2025-09-17","4","0001193125-25-206575",""],["2025-09-17","4","0001193125-25-206579",""],["2025-09-17","4","0001193125-25-206585",""],["2025-09-17","4","0001193125-25-206593",""],["2025-09-17","4","0001193125-25-206597",""],["2025-09-17","4","0001193125-25-206604",""],["2025-09-17","4","0001193125-25-206614",""],["2025-09-17","4","0001193125-25-206631",""],["2025-09-29","4","0001193125-25-223731",""],["2025-09-29","4","0001193125-25-223734",""],["2025-09-29","4","0001193125-25-223737",""],["2025-09-29","4","0001193125-25-223741",""],["2025-09-29","4","0001193125-25-223743",""],["2025-09-29","4","0001193125-25-223746",""],["2025-09-29","4","0001193125-25-223749",""],["2025-09-30","4","0001193125-25-225449",""],["2025-10-01","4","0001193125-25-227254",""],["2025-10-02","4","0001193125-25-228860",""],["2025-10-02","4","0001193125-25-228891",""],["2025-10-02","4","0001193125-25-228937",""],["2025-10-15","4","0001193125-25-240596",""],["2025-10-17","4","0001193125-25-242766",""],["2025-10-17","4","0001193125-25-242778",""],["2025-10-29","8-K","0001652044-25-000087","2.02,9.01"],["2025-10-29","4","0001193125-25-256392",""],["2025-10-30","10-Q","0001652044-25-000091",""],["2025-11-03","4","0001193125-25-262627",""],["2025-11-04","4","0001193125-25-265136",""],["2025-11-06","8-K","0001193125-25-269979","8.01,9.01"],["2025-11-07","4","0001193125-25-272562",""],["2025-11-07","4/A","0001193125-25-272571",""],["2025-11-17","4","0001193125-25-284951",""],["2025-11-19","4","0001193125-25-288144",""],["2025-11-21","4","0001193125-25-291724",""],["2025-11-26","4","0001193125-25-300961",""],["2025-11-28","4","0001193125-25-302626",""],["2025-12-02","4","0001193125-25-305547",""],["2025-12-02","4","0001193125-25-305621",""],["2025-12-05","4","0001193125-25-310054",""],["2025-12-11","4","0001193125-25-316370",""],["2025-12-17","4","0001193125-25-323246",""],["2025-12-17","4","0001193125-25-323314",""],["2025-12-17","4","0001193125-25-323357",""],["2025-12-17","4","0001193125-25-323394",""],["2025-12-17","4","0001193125-25-323408",""],["2025-12-17","4","0001193125-25-323423",""],["2025-12-17","4","0001193125-25-323453",""],["2025-12-18","4","0001193125-25-325042",""],["2025-12-18","4","0001193125-25-325075",""],["2025-12-18","4","0001193125-25-325094",""],["2025-12-18","4","0001193125-25-325123",""],["2025-12-18","4","0001193125-25-325129",""],["2025-12-30","4","0001193125-25-337346",""],["2025-12-30","4","0001193125-25-337386",""],["2025-12-30","4","0001193125-25-337416",""],["2025-12-30","4","0001193125-25-337426",""],["2025-12-30","4","0001193125-25-337462",""],["2025-12-31","4","0001193125-25-338435",""],["2025-12-31","4","0001193125-25-338475",""],["2026-01-02","4","0001193125-26-001121",""],["2026-01-08","4","0001193125-26-007914",""],["2026-01-15","4","0001193125-26-014378",""],["2026-01-15","4","0001193125-26-014381",""],["2026-01-15","4","0001193125-26-014384",""],["2026-01-15","4","0001193125-26-014386",""],["2026-01-23","4","0001193125-26-021420",""],["2026-01-27","4","0001193125-26-025268",""],["2026-01-30","4","0001168404-26-000007",""],["2026-01-30","4","0001193125-26-032283",""],["2026-02-03","4","0001193125-26-036148",""],["2026-02-04","8-K","0001652044-26-000012","2.02,9.01"],["2026-02-05","10-K","0001652044-26-000018",""],["2026-02-06","4","0001193125-26-041594",""],["2026-02-12","4","0001193125-26-049261",""],["2026-02-13","8-K","0001193125-26-051423","8.01,9.01"],["2026-02-17","4","0001193125-26-055574",""],["2026-02-19","4","0001193125-26-060024",""],["2026-02-20","4/A","0001193125-26-061630",""],["2026-02-20","4","0001193125-26-061632",""],["2026-02-20","4","0001193125-26-061707",""],["2026-02-20","4/A","0001193125-26-061731",""],["2026-02-20","4/A","0001193125-26-061779",""],["2026-02-25","4","0001193125-26-072513",""],["2026-02-27","4","0001193125-26-083604",""],["2026-03-02","4","0001193125-26-086140",""],["2026-03-04","4","0001193125-26-091912",""],["2026-03-04","4","0001193125-26-091916",""],["2026-03-06","8-K","0001652044-26-000026","5.02"],["2026-03-06","4","0001193125-26-097008",""],["2026-03-18","4","0001193125-26-114804",""],["2026-03-18","4","0001193125-26-114831",""],["2026-03-18","4","0001193125-26-114840",""],["2026-03-18","4","0001193125-26-114842",""],["2026-03-18","4","0001193125-26-114844",""],["2026-03-18","4","0001193125-26-114847",""],["2026-03-18","4","0001193125-26-114850",""],["2026-03-18","4","0001193125-26-114853",""],["2026-03-18","4","0001193125-26-114855",""],["2026-03-18","4","0001193125-26-114859",""],["2026-03-18","4","0001193125-26-114868",""],["2026-03-18","4","0001193125-26-114871",""],["2026-03-18","4","0001193125-26-114872",""],["2026-03-27","4","0001193125-26-129915",""],["2026-03-27","4","0001193125-26-129937",""],["2026-03-27","4","0001193125-26-129959",""],["2026-03-27","4","0001193125-26-129971",""],["2026-03-27","4","0001193125-26-129980",""],["2026-03-27","4","0001193125-26-129999",""],["2026-03-31","4","0001193125-26-135258",""],["2026-03-31","4","0001193125-26-135334",""],["2026-04-02","8-K","0001652044-26-000031","5.02"],["2026-04-03","4","0001193125-26-142372",""],["2026-04-10","8-K","0001652044-26-000034","5.02"],["2026-04-10","4","0001193125-26-151329",""],["2026-04-10","4","0001193125-26-151343",""],["2026-04-10","4","0001193125-26-151366",""],["2026-04-10","4","0001193125-26-151397",""],["2026-04-17","4","0001193125-26-162189",""],["2026-04-24","DEF 14A","0001308179-26-000342",""],["2026-04-28","4","0001193125-26-188485",""],["2026-04-28","4","0001193125-26-188490",""],["2026-04-28","4","0001193125-26-188492",""],["2026-04-28","4/A","0001193125-26-188493",""],["2026-04-29","8-K","0001652044-26-000043","2.02,9.01"],["2026-04-29","4","0001193125-26-192974",""],["2026-04-29","4","0001193125-26-193335",""],["2026-04-30","10-Q","0001652044-26-000048",""],["2026-05-01","4","0001193125-26-201851",""],["2026-05-11","8-K","0001193125-26-216986","8.01,9.01"],["2026-05-18","4","0001168404-26-000025",""],["2026-05-19","4","0001193125-26-231383",""],["2026-05-20","4","0001193125-26-233121",""],["2026-05-21","8-K","0001193125-26-234488","8.01,9.01"],["2026-05-27","4","0001193125-26-242628",""],["2026-05-27","4","0001193125-26-242630",""],["2026-05-27","4","0001193125-26-242634",""],["2026-05-27","4","0001193125-26-242636",""],["2026-05-27","4","0001193125-26-242640",""],["2026-06-01","4","0001193125-26-252002",""],["2026-06-01","4","0001193125-26-252164",""],["2026-06-04","8-K","0001193125-26-257724","1.01,7.01,8.01,9.01"],["2026-06-05","8-K","0001652044-26-000059","5.02"],["2026-06-05","8-K","0001193125-26-259830","1.01,3.03,5.03,9.01"],["2026-06-11","8-K","0001193125-26-267578","5.02,5.07,9.01"],["2026-06-17","4","0001193125-26-274727",""],["2026-06-17","4","0001193125-26-274729",""],["2026-06-17","4","0001193125-26-274730",""],["2026-06-17","4","0001193125-26-274731",""],["2026-06-17","4","0001193125-26-274732",""],["2026-06-17","4","0001193125-26-274733",""],["2026-06-18","4","0001193125-26-274740",""],["2026-06-18","4","0001193125-26-276099",""],["2026-06-18","4","0001193125-26-276104",""],["2026-06-18","4","0001193125-26-276111",""],["2026-06-18","4","0001193125-26-276114",""],["2026-06-18","4","0001193125-26-276118",""],["2026-06-18","4","0001193125-26-276126",""],["2026-06-29","4","0001193125-26-289007",""],["2026-06-29","4","0001193125-26-289009",""],["2026-06-29","4","0001193125-26-289012",""],["2026-06-29","4","0001193125-26-289015",""],["2026-06-29","4","0001193125-26-289019",""],["2026-06-29","4","0001193125-26-289028",""],["2026-06-30","4","0001193125-26-290710",""],["2026-07-01","4","0001193125-26-292904",""],["2026-07-06","4","0001193125-26-296243",""],["2026-07-06","4","0001193125-26-296291",""],["2026-07-06","4","0001193125-26-296327",""],["2026-07-06","4","0001193125-26-296351",""],["2026-07-06","4","0001193125-26-296382",""],["2026-07-06","4","0001193125-26-296453",""],["2026-07-06","4","0001193125-26-296465",""],["2026-07-17","4","0001168404-26-000029",""],["2026-07-21","4","0001168404-26-000031",""],["2026-07-22","8-K","0001652044-26-000066","2.02,9.01"],["2026-07-23","10-Q","0001652044-26-000071",""],["2026-07-23","4","0001168404-26-000036",""],["2026-07-27","4","0001168404-26-000039",""],["2026-07-28","4","0001193125-26-321672",""],["2026-07-28","4","0001193125-26-321674",""],["2026-07-28","4","0001193125-26-321676",""],["2026-07-28","4","0001193125-26-321678",""],["2026-07-28","4","0001193125-26-321683",""],["2026-07-28","4","0001193125-26-321684",""],["2026-07-29","4","0001193125-26-324312",""],["2026-07-29","4","0001168404-26-000041",""],["2026-07-30","4","0001193125-26-326284",""],["2026-08-06","4","0001193125-26-338824",""],["2026-08-10","8-K","0001193125-26-342390","8.01,9.01"],["2026-08-11","4","0001193125-26-345383",""],["2026-08-27","4","0001193125-26-371778",""],["2026-08-27","4","0001193125-26-371785",""],["2026-08-27","4","0001193125-26-371788",""],["2026-08-27","4","0001193125-26-371794",""],["2026-08-27","4","0001193125-26-371797",""],["2026-08-27","4","0001193125-26-371799",""],["2026-08-31","4","0001193125-26-377149",""],["2026-09-03","4","0001193125-26-382328",""],["2026-09-03","4","0001193125-26-382332",""]]],"IONQ":["1824920",[["2024-02-28","8-K","0000950170-24-022062","2.02,5.02,7.01,9.01"],["2024-02-28","10-K","0000950170-24-022072",""],["2024-02-28","4","0001209191-24-004074",""],["2024-02-28","4","0001209191-24-004075",""],["2024-03-06","4","0001415889-24-007014",""],["2024-03-06","4","0001415889-24-007019",""],["2024-03-06","4","0001415889-24-007023",""],["2024-03-06","4","0001415889-24-007029",""],["2024-03-06","4","0001415889-24-007035",""],["2024-03-13","4","0001415889-24-007828",""],["2024-03-13","4","0001415889-24-007830",""],["2024-03-13","4","0001415889-24-007832",""],["2024-03-13","4","0001415889-24-007834",""],["2024-03-15","4","0001415889-24-008126",""],["2024-04-25","DEF 14A","0001193125-24-114115",""],["2024-05-08","8-K","0000950170-24-055629","2.02,9.01"],["2024-05-10","10-Q","0000950170-24-057804",""],["2024-06-07","8-K","0000950170-24-070604","5.07"],["2024-06-10","4","0001415889-24-016280",""],["2024-06-10","4","0001415889-24-016281",""],["2024-06-10","4","0001415889-24-016283",""],["2024-06-10","4","0001415889-24-016285",""],["2024-06-10","4","0001415889-24-016286",""],["2024-06-10","4","0001415889-24-016287",""],["2024-06-10","4","0001415889-24-016288",""],["2024-06-13","4","0001415889-24-016719",""],["2024-06-13","4","0001415889-24-016720",""],["2024-06-13","4","0001415889-24-016722",""],["2024-08-07","8-K","0000950170-24-092737","2.02,9.01"],["2024-08-07","10-Q","0000950170-24-092782",""],["2024-08-28","4","0001415889-24-022476",""],["2024-09-13","4","0000950170-24-106344",""],["2024-09-13","4","0000950170-24-106349",""],["2024-09-13","4","0000950170-24-106350",""],["2024-10-15","4","0000950170-24-114826",""],["2024-10-18","4","0000950170-24-115740",""],["2024-10-18","4","0000950170-24-115741",""],["2024-10-23","8-K/A","0001193125-24-241956","5.07"],["2024-10-25","4","0000950170-24-117522",""],["2024-10-30","4","0000950170-24-119212",""],["2024-11-06","8-K","0000950170-24-122264","2.02,9.01"],["2024-11-06","10-Q","0000950170-24-122305",""],["2024-12-06","8-K","0001193125-24-272566","5.02,9.01"],["2024-12-13","4","0000950170-24-136333",""],["2024-12-13","4","0000950170-24-136335",""],["2024-12-13","4","0000950170-24-136336",""],["2024-12-20","8-K","0001193125-24-283171","5.02"],["2025-02-25","4","0000950170-25-027217",""],["2025-02-25","4","0000950170-25-027218",""],["2025-02-26","8-K","0000950170-25-027713","2.02,5.02,7.01,8.01,9.01"],["2025-02-26","10-K","0000950170-25-027722",""],["2025-02-26","4","0000950170-25-028215",""],["2025-02-27","8-K","0001193125-25-037306","1.01,7.01,9.01"],["2025-02-28","8-K/A","0001193125-25-042604","3.02,9.01"],["2025-02-28","4","0001415889-25-006084",""],["2025-03-10","4","0000950170-25-036747",""],["2025-03-11","8-K","0001193125-25-051398","1.02,8.01,9.01"],["2025-03-11","4","0001415889-25-007746",""],["2025-03-12","4/A","0001415889-25-007969",""],["2025-03-12","4","0001415889-25-007970",""],["2025-03-13","4","0000950170-25-039064",""],["2025-03-13","4","0000950170-25-039065",""],["2025-03-13","4","0000950170-25-039066",""],["2025-04-22","8-K","0001193125-25-089187","5.03,9.01"],["2025-04-28","DEF 14A","0000950170-25-059289",""],["2025-05-06","8-K","0001193125-25-113853","3.02,8.01,9.01"],["2025-05-07","8-K","0000950170-25-065685","2.02,9.01"],["2025-05-07","10-Q","0000950170-25-065699",""],["2025-06-02","8-K","0001193125-25-132869","3.02,8.01,9.01"],["2025-06-09","8-K","0001193125-25-137398","1.01,3.02,7.01,9.01"],["2025-06-09","8-K","0001193125-25-137424","8.01,9.01"],["2025-06-10","4","0000950170-25-084599",""],["2025-06-13","4","0000950170-25-086484",""],["2025-06-13","4","0000950170-25-086485",""],["2025-06-13","4","0000950170-25-086486",""],["2025-06-13","4","0000950170-25-086487",""],["2025-06-13","4","0000950170-25-086488",""],["2025-06-13","4","0000950170-25-086489",""],["2025-06-13","4","0000950170-25-086490",""],["2025-06-13","4","0000950170-25-086491",""],["2025-06-13","4","0000950170-25-086492",""],["2025-06-18","4","0000950170-25-088093",""],["2025-06-18","4","0000950170-25-088094",""],["2025-06-18","4","0000950170-25-088096",""],["2025-06-18","4","0000950170-25-088097",""],["2025-06-18","4","0000950170-25-088098",""],["2025-06-18","4","0000950170-25-088099",""],["2025-06-18","4","0000950170-25-088100",""],["2025-06-20","8-K","0000950170-25-088493","5.07"],["2025-06-20","4","0000950170-25-088632",""],["2025-07-07","4","0000950170-25-094415",""],["2025-07-07","4","0000950170-25-094416",""],["2025-07-07","4","0000950170-25-094417",""],["2025-07-09","8-K","0001193125-25-156889","8.01,9.01"],["2025-07-10","4","0000950170-25-095146",""],["2025-07-15","8-K","0001193125-25-159021","3.02,7.01,8.01,9.01"],["2025-07-15","4","0000950170-25-096024",""],["2025-07-16","4","0000950142-25-001923",""],["2025-07-23","4","0000950170-25-098098",""],["2025-07-25","4","0000950170-25-098927",""],["2025-08-05","4","0000950170-25-103412",""],["2025-08-06","8-K","0000950170-25-104021","2.02,9.01"],["2025-08-06","10-Q","0000950170-25-104066",""],["2025-08-06","8-K","0001193125-25-174493","5.02,9.01"],["2025-08-08","4","0000950170-25-106153",""],["2025-08-11","8-K","0001193125-25-177937","8.01,9.01"],["2025-08-15","4","0000950142-25-002211",""],["2025-08-15","4","0000950142-25-002212",""],["2025-08-15","8-K","0001193125-25-181914","5.02"],["2025-08-15","4","0000950170-25-109524",""],["2025-08-28","8-K","0000950142-25-002300","5.02,8.01,9.01"],["2025-08-28","8-K","0001193125-25-191238","8.01,9.01"],["2025-08-28","4","0000950142-25-002312",""],["2025-08-28","4","0000950142-25-002313",""],["2025-09-04","8-K","0000950142-25-002371","5.02,8.01,9.01"],["2025-09-05","4","0001601483-25-000007",""],["2025-09-08","4","0000950142-25-002407",""],["2025-09-12","4","0000950170-25-114669",""],["2025-09-12","4","0000950170-25-114671",""],["2025-09-12","4","0000950170-25-114674",""],["2025-09-16","4","0001193125-25-205323",""],["2025-09-17","8-K","0001193125-25-205489","3.02,7.01,8.01,9.01"],["2025-09-18","8-K/A","0001193125-25-206731","3.02,7.01,8.01,9.01"],["2025-09-25","4","0000950142-25-002528",""],["2025-09-29","8-K","0000950142-25-002539","5.02,8.01,9.01"],["2025-09-29","4","0000950142-25-002562",""],["2025-10-07","8-K","0000950142-25-002689","3.02,5.02,7.01,8.01,9.01"],["2025-10-08","4","0000950142-25-002729",""],["2025-10-14","8-K","0001193125-25-238353","8.01,9.01"],["2025-10-17","8-K","0000950142-25-002827","8.01,9.01"],["2025-10-17","8-K","0000950142-25-002829","8.01,9.01"],["2025-11-05","8-K","0001193125-25-266878","2.02"],["2025-11-05","10-Q","0001193125-25-266942",""],["2025-11-10","8-K","0000950142-25-002921","8.01,9.01"],["2025-11-12","4","0001193125-25-278401",""],["2025-11-13","4","0001193125-25-280800",""],["2025-11-19","4","0001193125-25-288597",""],["2025-11-21","8-K","0001193125-25-291630","5.02,8.01,9.01"],["2025-11-21","4","0001193125-25-291748",""],["2025-12-05","8-K/A","0001193125-25-309948","5.02"],["2025-12-12","4","0001193125-25-318124",""],["2025-12-12","4","0001193125-25-318125",""],["2025-12-15","4","0001193125-25-319675",""],["2025-12-15","4","0001193125-25-319677",""],["2025-12-15","4","0001193125-25-319678",""],["2025-12-23","4","0001193125-25-331321",""],["2026-01-26","8-K","0001193125-26-021616","1.01,2.02,7.01,9.01"],["2026-01-30","8-K","0001193125-26-032000","3.02,7.01,9.01"],["2026-02-20","4","0001193125-26-062018",""],["2026-02-20","4","0001193125-26-062019",""],["2026-02-20","4","0001193125-26-062020",""],["2026-02-25","8-K","0001193125-26-071520","2.02,9.01"],["2026-02-25","10-K","0001193125-26-071562",""],["2026-02-25","4","0001193125-26-072884",""],["2026-02-27","8-K","0001193125-26-083238","8.01,9.01"],["2026-02-27","4","0001193125-26-083754",""],["2026-02-27","4","0001193125-26-083755",""],["2026-03-04","4","0001193125-26-092257",""],["2026-03-11","8-K","0001193125-26-100814","3.02"],["2026-03-13","4","0001193125-26-106852",""],["2026-03-13","4","0001193125-26-106853",""],["2026-03-13","4","0001193125-26-106854",""],["2026-03-13","4","0001193125-26-106855",""],["2026-03-13","4","0001193125-26-106856",""],["2026-03-25","8-K","0001193125-26-124402","5.02,9.01"],["2026-04-17","4","0001193125-26-162187",""],["2026-04-24","8-K","0000950142-26-001187","8.01"],["2026-04-30","DEF 14A","0001193125-26-197487",""],["2026-05-06","8-K","0001193125-26-208923","2.02,9.01"],["2026-05-07","10-Q","0001193125-26-211876",""],["2026-05-08","4","0001193125-26-215307",""],["2026-06-12","4","0001193125-26-270050",""],["2026-06-12","4","0001193125-26-270053",""],["2026-06-12","4","0001193125-26-270051",""],["2026-06-12","4","0001193125-26-270054",""],["2026-06-18","4","0001193125-26-276339",""],["2026-06-18","4","0001193125-26-276340",""],["2026-06-18","4","0001193125-26-276341",""],["2026-06-18","4","0001193125-26-276343",""],["2026-06-22","8-K","0001193125-26-276342","5.07"],["2026-06-22","4","0001193125-26-278246",""],["2026-06-22","4","0001193125-26-278247",""],["2026-06-22","4","0001193125-26-278249",""],["2026-07-28","8-K","0001193125-26-321221","8.01,9.01"],["2026-07-31","8-K","0001193125-26-327127","8.01,9.01"],["2026-08-05","8-K","0001193125-26-335040","2.02,9.01"],["2026-08-07","8-K","0001193125-26-338998","3.02,9.01"],["2026-08-10","10-Q","0001193125-26-341001",""],["2026-08-26","4","0001588852-26-000014",""],["2026-08-26","4","0001914275-26-000012",""],["2026-08-28","8-K","0001193125-26-374694","5.02,8.01,9.01"]]],"POET":["1437424",[["2024-01-03","6-K","0001171843-24-000030",""],["2024-01-16","6-K","0001171843-24-000263",""],["2024-01-22","6-K","0001171843-24-000339",""],["2024-01-25","6-K","0001171843-24-000400",""],["2024-02-23","6-K","0001171843-24-000927",""],["2024-03-15","6-K","0001171843-24-001385",""],["2024-03-22","6-K","0001171843-24-001530",""],["2024-03-22","6-K","0001171843-24-001533",""],["2024-03-26","6-K","0001171843-24-001605",""],["2024-03-27","6-K","0001171843-24-001654",""],["2024-03-28","20-F","0001493152-24-011806",""],["2024-04-17","6-K","0001171843-24-002051",""],["2024-04-29","6-K","0001171843-24-002311",""],["2024-04-29","6-K","0001171843-24-002321",""],["2024-05-03","6-K","0001171843-24-002520",""],["2024-05-10","6-K","0001171843-24-002747",""],["2024-05-14","6-K","0001171843-24-002825",""],["2024-05-16","6-K","0001493152-24-020146",""],["2024-05-16","6-K","0001171843-24-002930",""],["2024-05-20","6-K","0001493152-24-020706",""],["2024-05-30","6-K","0001171843-24-003169",""],["2024-06-17","6-K","0001493152-24-024135",""],["2024-06-25","6-K","0001171843-24-003633",""],["2024-06-26","6-K","0001493152-24-025310",""],["2024-06-28","6-K","0001171843-24-003706",""],["2024-07-19","6-K","0001493152-24-028542",""],["2024-07-22","6-K","0001171843-24-004038",""],["2024-08-02","6-K","0001171843-24-004383",""],["2024-08-14","6-K","0001493152-24-032293",""],["2024-08-14","6-K","0001171843-24-004799",""],["2024-08-30","6-K","0001171843-24-004999",""],["2024-09-05","6-K","0001171843-24-005088",""],["2024-09-11","6-K","0001171843-24-005149",""],["2024-09-11","6-K","0001171843-24-005153",""],["2024-09-20","6-K","0001171843-24-005288",""],["2024-09-25","6-K","0001493152-24-038157",""],["2024-10-02","6-K","0001171843-24-005438",""],["2024-10-18","6-K","0001171843-24-005687",""],["2024-11-14","6-K","0001171843-24-006380",""],["2024-11-15","6-K","0001493152-24-046299",""],["2024-11-22","6-K","0001171843-24-006532",""],["2024-11-25","6-K","0001171843-24-006546",""],["2024-11-27","6-K","0001171843-24-006615",""],["2024-12-04","6-K","0001493152-24-048543",""],["2024-12-06","6-K","0001171843-24-006792",""],["2024-12-12","6-K","0001171843-24-006899",""],["2024-12-27","6-K","0001171843-24-007089",""],["2024-12-31","6-K","0001171843-24-007116",""],["2025-01-03","6-K","0001493152-25-000176",""],["2025-02-03","6-K","0001171843-25-000560",""],["2025-02-11","6-K","0001171843-25-000739",""],["2025-02-28","6-K","0001171843-25-001134",""],["2025-03-21","6-K","0001171843-25-001612",""],["2025-03-26","6-K","0001171843-25-001697",""],["2025-04-01","6-K","0001171843-25-001915",""],["2025-04-01","6-K","0001171843-25-001917",""],["2025-04-01","20-F","0001641172-25-002143",""],["2025-04-02","6-K","0001171843-25-001962",""],["2025-04-14","6-K","0001171843-25-002188",""],["2025-04-28","6-K","0001641172-25-006358",""],["2025-05-15","6-K","0001641172-25-010435",""],["2025-05-15","6-K","0001171843-25-003209",""],["2025-05-20","6-K","0001171843-25-003309",""],["2025-05-20","6-K","0001171843-25-003351",""],["2025-05-23","6-K","0001171843-25-003409",""],["2025-06-24","6-K","0001171843-25-004068",""],["2025-06-26","6-K","0001171843-25-004152",""],["2025-07-01","6-K","0001171843-25-004235",""],["2025-07-08","6-K","0001171843-25-004356",""],["2025-07-09","6-K","0001171843-25-004374",""],["2025-07-17","6-K","0001493152-25-011286",""],["2025-08-12","6-K","0001171843-25-005300",""],["2025-08-12","6-K","0001493152-25-011821",""],["2025-08-26","6-K","0001171843-25-005585",""],["2025-08-29","6-K","0001171843-25-005634",""],["2025-09-04","6-K","0001171843-25-005727",""],["2025-09-05","6-K","0001493152-25-012668",""],["2025-09-23","6-K","0001171843-25-006029",""],["2025-09-30","6-K","0001171843-25-006148",""],["2025-09-30","6-K","0001171843-25-006168",""],["2025-09-30","6-K","0001171843-25-006169",""],["2025-10-07","6-K","0001171843-25-006319",""],["2025-10-22","6-K","0001171843-25-006598",""],["2025-10-27","6-K","0001171843-25-006677",""],["2025-10-28","6-K","0001493152-25-019902",""],["2025-11-05","6-K","0001493152-25-020789",""],["2025-11-12","6-K","0001171843-25-007203",""],["2025-11-14","6-K","0001493152-25-022442",""],["2025-11-14","6-K","0001171843-25-007326",""],["2026-01-22","6-K","0001493152-26-003191",""],["2026-01-22","6-K","0001171843-26-000376",""],["2026-01-23","6-K","0001493152-26-003463",""],["2026-02-12","6-K","0001171843-26-000776",""],["2026-03-10","6-K","0001171843-26-001468",""],["2026-03-16","6-K","0001171843-26-001583",""],["2026-03-18","6-K","0001171843-26-001649",""],["2026-03-31","20-F","0001493152-26-014253",""],["2026-04-01","6-K","0001171843-26-002167",""],["2026-04-15","6-K","0001171843-26-002462",""],["2026-04-27","6-K","0001171843-26-002726",""],["2026-05-12","6-K","0001171843-26-003306",""],["2026-05-14","6-K","0001171843-26-003413",""],["2026-05-15","6-K","0001493152-26-023471",""],["2026-05-15","6-K","0001171843-26-003486",""],["2026-05-15","6-K","0001171843-26-003487",""],["2026-05-18","6-K","0001493152-26-024093",""],["2026-05-18","6-K","0001171843-26-003507",""],["2026-06-30","6-K","0001171843-26-004397",""],["2026-08-03","6-K","0001171843-26-005153",""],["2026-08-13","6-K","0001171843-26-005485",""],["2026-08-13","6-K","0001493152-26-037615",""]]],"QUBT":["1758009",[["2024-01-31","8-K","0001213900-24-008469","5.02,9.01"],["2024-03-25","8-K","0001213900-24-025537","1.01,9.01"],["2024-03-25","4","0001213900-24-025543",""],["2024-03-27","8-K","0001213900-24-026609","8.01,9.01"],["2024-04-01","10-K","0001213900-24-028799",""],["2024-04-22","4","0001213900-24-034912",""],["2024-04-25","8-K","0001213900-24-036252","5.02,9.01"],["2024-05-08","8-K","0001213900-24-040843","4.01,9.01"],["2024-05-14","4","0001213900-24-042902",""],["2024-05-17","8-K","0001213900-24-044724","3.01,9.01"],["2024-06-11","8-K","0001213900-24-051804","2.02,4.01,9.01"],["2024-06-27","8-K","0001213900-24-056631","3.01,9.01"],["2024-08-01","8-K","0001013762-24-003541","8.01,9.01"],["2024-08-12","8-K","0001213900-24-067740","1.01,2.03,3.02,9.01"],["2024-08-12","8-K","0001213900-24-067742","4.02"],["2024-08-22","8-K","0001213900-24-071905","3.01,9.01"],["2024-09-11","10-K/A","0001213900-24-077754",""],["2024-09-25","8-K","0001213900-24-081840","5.05,9.01"],["2024-10-02","10-Q","0001213900-24-084716",""],["2024-10-02","10-Q","0001213900-24-084727",""],["2024-10-04","4","0001213900-24-085533",""],["2024-10-04","4","0001213900-24-085534",""],["2024-10-04","4","0001213900-24-085535",""],["2024-10-04","4","0001213900-24-085536",""],["2024-11-01","DEF 14A","0001213900-24-093562",""],["2024-11-06","10-Q","0001213900-24-094983",""],["2024-11-15","8-K","0001213900-24-098746","1.01,7.01,9.01"],["2024-11-18","8-K","0001213900-24-099490","8.01,9.01"],["2024-12-12","8-K","0001213900-24-108086","1.01,3.02,5.07,7.01,8.01,9.01"],["2024-12-31","8-K","0001213900-24-114015","5.02,9.01"],["2025-01-08","8-K","0001213900-25-002134","1.01,3.02,7.01,9.01"],["2025-02-21","4","0001213900-25-016151",""],["2025-02-21","4","0001213900-25-016154",""],["2025-02-21","4","0001213900-25-016155",""],["2025-02-21","4","0001213900-25-016157",""],["2025-02-21","4","0001213900-25-016159",""],["2025-02-21","4","0001213900-25-016160",""],["2025-02-21","4","0001213900-25-016161",""],["2025-03-20","10-K","0001213900-25-025561",""],["2025-03-25","4","0001013762-25-002360",""],["2025-03-26","8-K","0001013762-25-002797","5.02,7.01,9.01"],["2025-03-28","4","0001013762-25-004251",""],["2025-04-04","8-K","0001213900-25-029033","5.08"],["2025-04-04","4","0001213900-25-029093",""],["2025-04-16","8-K","0001213900-25-032597","5.02,9.01"],["2025-05-07","4/A","0001213900-25-040486",""],["2025-05-08","8-K","0001213900-25-041110","5.02,8.01,9.01"],["2025-05-08","DEF 14A","0001213900-25-041135",""],["2025-05-15","10-Q","0001213900-25-044341",""],["2025-05-20","4","0001213900-25-046135",""],["2025-05-20","4","0001213900-25-046137",""],["2025-06-05","4","0001213900-25-051706",""],["2025-06-11","4","0001213900-25-053554",""],["2025-06-11","4","0001213900-25-053571",""],["2025-06-16","4","0001213900-25-054931",""],["2025-06-20","8-K","0001213900-25-056038","5.02,5.07,9.01"],["2025-06-25","8-K","0001213900-25-057340","1.01,3.02,7.01,9.01"],["2025-07-02","4","0001213900-25-061060",""],["2025-07-15","4","0001213900-25-064248",""],["2025-08-14","10-Q","0001213900-25-076846",""],["2025-09-04","4","0001213900-25-084570",""],["2025-09-05","4","0001213900-25-085204",""],["2025-09-08","4","0001213900-25-085779",""],["2025-09-17","4","0001213900-25-088596",""],["2025-09-17","4","0001213900-25-088609",""],["2025-09-24","8-K","0001213900-25-091229","1.01,3.02,7.01,9.01"],["2025-10-08","8-K","0001213900-25-097502","1.01,3.02,7.01,9.01"],["2025-11-14","10-Q","0001213900-25-110814",""],["2025-11-14","8-K","0001213900-25-110846","2.02,9.01"],["2025-12-15","8-K","0001213900-25-121746","1.01,7.01,9.01"],["2025-12-17","8-K","0001213900-25-122478","5.02,9.01"],["2026-01-12","8-K","0001213900-26-003174","7.01,8.01,9.01"],["2026-01-12","4","0001213900-26-003567",""],["2026-02-03","8-K","0001213900-26-011452","2.01,7.01,9.01"],["2026-03-02","8-K","0001213900-26-022316","2.02,9.01"],["2026-03-02","10-K","0001213900-26-022417",""],["2026-03-05","8-K","0001213900-26-023896","8.01,9.01"],["2026-03-11","4","0001213900-26-026432",""],["2026-04-14","4","0001213900-26-043660",""],["2026-04-14","4","0001213900-26-043661",""],["2026-04-14","4","0001213900-26-043662",""],["2026-04-14","4","0001213900-26-043663",""],["2026-04-14","4","0001213900-26-043665",""],["2026-04-17","8-K/A","0001213900-26-045225","2.01,9.01"],["2026-04-30","DEF 14A","0001213900-26-050296",""],["2026-05-11","8-K","0001213900-26-054470","2.02,9.01"],["2026-05-11","10-Q","0001213900-26-054473",""],["2026-05-18","8-K","0001213900-26-058515","7.01,9.01"],["2026-06-01","4","0001213900-26-063726",""],["2026-06-01","4","0001213900-26-063727",""],["2026-06-01","4","0001213900-26-063729",""],["2026-06-23","8-K","0001213900-26-070872","1.01,2.01,7.01,9.01"],["2026-06-30","8-K","0001213900-26-073258","3.03,5.02,5.03,5.07,9.01"],["2026-07-22","8-K","0001213900-26-080443","5.02,8.01,9.01"],["2026-08-10","10-Q","0001628280-26-055218",""],["2026-08-10","8-K","0001213900-26-087267","2.02,9.01"],["2026-08-21","4","0001213900-26-092621",""],["2026-08-24","4/A","0001213900-26-093204",""]]]}}
+/* PeachMo16 · Gold Digger · tools/refute.mjs (plain JSON) */
+const isDeepStrictEqual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const operators = new Map([
+  ['>',(a,b)=>a>b], ['>=',(a,b)=>a>=b], ['<',(a,b)=>a<b], ['<=',(a,b)=>a<=b], ['=',(a,b)=>a===b]
+]);
+
+const key = (context,metric,method) => JSON.stringify([context,metric,method]);
+function validate(input) {
+  const {scope,contexts,when,expect,rows}=input;
+  const named=s=>typeof s==='string' && s.trim()!=='' && !/[\x00-\x1f\x7f]/.test(s);
+  if (!named(scope)||!Array.isArray(contexts)||!contexts.length||!contexts.every(named)||
+      new Set(contexts).size!==contexts.length) throw new Error('List distinct contexts and a scope');
+  if (!Array.isArray(when)||!Array.isArray(expect)||!expect.length||!Array.isArray(rows))
+    throw new Error('Provide when, expect and rows');
+  for (const c of [...when,...expect]) {
+    if (![c.metric,c.left,c.right].every(named)||c.left===c.right||!operators.has(c.op))
+      throw new Error('Invalid two-method comparison');
+  }
+  const ids=new Set(), facts=new Map(), allowed=new Set(contexts);
+  for (const r of rows) {
+    const k=key(r.context,r.metric,r.method);
+    if (!allowed.has(r.context)||![r.id,r.method,r.metric,r.source].every(named)||!Number.isFinite(r.value))
+      throw new Error('Each record needs an ID, context, metric, method, numeric value and source');
+    if (ids.has(r.id)||facts.has(k)) throw new Error('Duplicate record or conflicting observations');
+    facts.set(k,r);
+    ids.add(r.id);
+  }
+  return facts;
+}
+
+function checkPair(facts,context,c) {
+  const pair=[c.left,c.right].map(method=>facts.get(key(context,c.metric,method)));
+  const missing=[c.left,c.right].filter((_,i)=>!pair[i]).map(method=>({metric:c.metric,method}));
+  const pass=missing.length ? null : operators.get(c.op)(pair[0].value,pair[1].value);
+  return { clause:c, pass, missing, ids:pair.filter(Boolean).map(r=>r.id) };
+}
+
+function investigate(input) {
+  const facts=validate(input);
+  const {scope,when,expect,contexts}=input;
+  const results=contexts.map(context=>{
+    const gates=when.map(c=>checkPair(facts,context,c));
+    const tests=expect.map(c=>checkPair(facts,context,c));
+    const missing=[...gates,...tests].flatMap(p=>p.missing);
+    const base={context,gates,tests,missing};
+    if (gates.some(g=>g.pass===false)) return {...base,status:'outside'};
+    if (gates.some(g=>g.pass===null)) return {...base,status:'unknown'};
+    // Every guard must hold. One failed expectation is sufficient. Shared
+    // records count only once, including those supporting the premise.
+    const required=gates.flatMap(g=>g.ids);
+    const counterexamples=tests.filter(c=>c.pass===false)
+      .map(c=>[...new Set([...required,...c.ids])]).sort((a,b)=>a.length-b.length);
+    if (!counterexamples.length) return {...base,status:missing.length?'unknown':'observed'};
+    const winning=new Set(counterexamples[0]);
+    const certificate={scope,context,when,expect,evidence:input.rows.filter(r=>winning.has(r.id))};
+    if (!verify(input,certificate)) throw new Error('Independent evidence check failed');
+    return {...base,status:'refuted',certificate};
+  });
+  const counts=Object.fromEntries(['observed','refuted','outside','unknown'].map(s=>[s,results.filter(r=>r.status===s).length]));
+  return {scope,when,expect,counts,results};
+}
+
+// Relax one strict expectation at a time. Keep the question's scope, premise,
+// units and every other comparison fixed. This never changes the input.
+function stressTest(input) {
+  const original=investigate(input);
+  const failures=report=>report.results.filter(r=>r.status==='refuted').map(r=>r.context);
+  const before=failures(original);
+  const alternatives=input.expect.flatMap((c,index)=>{
+    if (!['>','<'].includes(c.op)) return [];
+    const expect=input.expect.map((term,i)=>i===index ? {...term,op:term.op+'='} : term);
+    const relaxed=investigate({...input,expect});
+    const remaining=failures(relaxed);
+    return [{ index, expect, counts:relaxed.counts, remaining, removed:before.filter(x=>!remaining.includes(x)) }];
+  });
+  return { ...original, alternatives };
+}
+
+// Independent verifier. Look up all rows by their ID, compare every field and
+// re-evaluate a contradiction from those rows alone. Removing any one record
+// must destroy the contradiction. Missing observations never count as false.
+function verify(input,certificate) {
+  validate(input);
+  if (!certificate || !Array.isArray(certificate.evidence)) return false;
+  const {scope,context,when,expect,evidence}=certificate;
+  if (scope!==input.scope||!input.contexts.includes(context)||
+      !isDeepStrictEqual(input.when,when)||!isDeepStrictEqual(input.expect,expect)) return false;
+  const records=new Map(input.rows.map(r=>[r.id,r]));
+  if (!evidence.every(r=>r && r.context===context && isDeepStrictEqual(records.get(r.id),r))) return false;
+  const proves=rows=>{
+    const compare=c=>{
+      const read=m=>rows.find(r=>r.metric===c.metric && r.method===m);
+      const a=read(c.left),b=read(c.right);
+      if (!a||!b) return undefined;
+      const diff=Math.sign(a.value-b.value);
+      return ({'>':diff===1,'>=':diff>=0,'<':diff===-1,'<=':diff<=0,'=':diff===0})[c.op];
+    };
+    return when.every(c=>compare(c)===true) && expect.some(c=>compare(c)===false);
+  };
+  return proves(evidence) && evidence.every((_,i)=>!proves(evidence.filter((_,j)=>j!==i)));
+}
+
+const iso=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
+const dayDiff=(end,start)=>Math.round((Date.parse(end)-Date.parse(start))/86400000)
+const dayAdd=(start,n)=>new Date(Date.parse(start)+n*86400000).toISOString().slice(0,10)
+const datesOf=docs=>[...new Set(docs.map(d=>d.day))].sort()
+function filings([cik,rows]){
+  return rows.map(([day,kind,accession,items])=>({day,kind,accession,items,indexOnly:true,title:kind,
+    url:'https://www.sec.gov/Archives/edgar/data/'+cik+'/'+accession.replaceAll('-','')+'/'+accession+'-index.html'}))
+}
+function snapshot(all,asof){
+  if(!iso(asof))throw Error('date')
+  const docs=all.filter(x=>x.day<=asof).sort((a,b)=>b.day.localeCompare(a.day))
+  const note=docs.find(x=>x.closes?.NuCrypt)
+  const release=docs.find(x=>x.kind==='news'&&x.title==='NuCrypt')
+  const trade=docs.find(x=>x.rows&&x.title.startsWith('Roberts '))
+  const firstSale=trade?.rows.find(r=>r.code==='S')?.date
+  return {asof,docs,release,trade,note,firstSale,
+    gap:note&&firstSale?dayDiff(firstSale,note.closes.NuCrypt):null,
+    afterNews:firstSale&&release?dayDiff(firstSale,release.day):null}
+}
+function changes(form){
+  const net=form.rows.reduce((n,row)=>n+row.delta,0)
+  const sales=form.rows.reduce((n,row)=>n+(row.code==='S'?-row.delta:0),0)
+  return {net,sales}
+}
+function audit(docs,strict){
+  const forms=docs.filter(d=>d.rows)
+  if(!forms.length)return []
+  const rows=forms.flatMap(f=>{
+    const obs=changes(f)
+    return Object.entries(obs).flatMap(([metric,value])=>['total','zero'].map(method=>({
+      method,metric,context:f.accession,id:[f.accession,metric,method].join('/'),
+      value:method==='zero'?0:value,source:method==='zero'?'zero':f.url
+    })))
+  })
+  const input={scope:'QUBT Table I · selected forms',contexts:forms.map(f=>f.accession),rows,
+    when:[{left:'total',right:'zero',metric:'sales',op:'>'}],
+    expect:[{left:'total',right:'zero',metric:'net',op:strict?'<':'<='}]}
+  const report=investigate(input)
+  return report.results.map((r,i)=>({row:forms[i],...changes(forms[i]),status:r.status,proof:r.certificate||null}))
+}
+function readEvents(text){
+  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(l=>l.trim())
+  if(!lines.length||lines.length>4000)throw Error('size')
+  const events=[]
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i]
+    const sep=l.includes('\t')?'\t':l.includes(',')?',':'，'
+    const parts=l.split(sep).map(p=>p.trim().replace(/^"|"$/g,''))
+    if(i===0&&/^(公开日期|披露日|日期|date|filed)$/i.test(parts[0]))continue
+    const day=parts.shift()
+    const url=parts.length>1&&/^https?:\/\//i.test(parts.at(-1))?parts.pop():''
+    const title=parts.join(sep).trim()
+    if(!iso(day)||!title||title.length>1200)throw Error(String(i+1))
+    if(url){let parsed;try{parsed=new URL(url)}catch{throw Error(String(i+1))}
+      if(parsed.username||parsed.password)throw Error(String(i+1))}
+    events.push({day,kind:'event',title,url})
+  }
+  if(!events.length)throw Error('size')
+  return events.sort((a,b)=>a.day.localeCompare(b.day))
+}
+
+const $=id=>document.getElementById(id),text=(id,v)=>$(id).textContent=v
+const query=new URLSearchParams(location.search)
+let en=query.get('lang')==='en'
+const t=(cn,english)=>en?english:cn,lang=()=>t('zh','en')
+const selected=query.get('ticker')?.toUpperCase()
+const focusForm=query.get('form')
+let source=(selected && Object.hasOwn(db.indexes,selected) && (selected!=='QUBT'||query.get('view')==='index'||(focusForm&&!db.docs.some(d=>d.accession===focusForm))))?selected:'case'
+let own=[], remote=[], remoteTicker='', cutoff='', all=[], days=[], visible, verdict='', pageSize=15
+let strict=query.get('claim')!=='nonincrease',active=query.get('form')||''
+const mk=(tag,value='',cls='')=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;return e}
+function link(label,url){
+  if(!url)return mk('span',label)
+  const a=mk('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+}
+const format=n=>n.toLocaleString('en-US',{signDisplay:'exceptZero'}).replace('-','−')
+const nfmt=n=>n.toLocaleString('en-US')
+const name=()=>source==='case'?'QUBT':source==='own'?t('我的时间表','My timeline'):source==='remote'?remoteTicker:source
+function setup(){
+  document.documentElement.lang=lang()
+  const labels={back:['四个项目','All projects'],lang:['English','中文'],prev:['← 上一次','← Previous'],next:['下一次公开 →','Next disclosure →'],
+    openImport:['用自己的时间表','Use my timeline'],pasteTitle:['粘贴时间表','Paste your timeline'],
+    format:['每行填公开日期、事件和可选的原文链接，列之间用制表符或逗号。','One row per event. Paste the public date, event and optional source link, separated by tabs or commas.'],
+    use:['回放','Replay'],sample:['填入示例','Fill example'],lookup:['查 SEC 目录','Find SEC filings'],more:['再看 15 份','Show 15 more'],
+    cross:['有卖出，表里的普通股就少了吗？','Does a sale always mean fewer shares?'],
+    strict:['一定减少','Always lower'],tie:['不会增加','Never higher'],
+    note:['仅合计每份表一的普通股变动。期权和动机不在这里判断。','Net changes in common shares in Table I only. Options and motives are outside this check.'],
+    record:['留下当时的判断','Keep a prediction'],prompt:['后面的文件会证实什么？','What will a later filing confirm?'],
+    save:['记在这天','Save for this date'],copy:['复制这一刻的链接','Copy replay link'],download:['导出当天证据','Export as-of evidence'],
+    archive:['复核三处日期更正 ↗','Review three corrections ↗'],watch:['追踪新文件','Watch filings'],uncle:['去 Uncle Watch 对账','Compare balances in Uncle Watch']}
+  for(const [id,pair] of Object.entries(labels))text(id,t(...pair))
+  for(const [id,a,b] of [['cut','截至日期','As of'],['range','按日回放','Replay date'],['which','选择资料','Source']])$(id).ariaLabel=t(a,b)
+  $('paste').placeholder=example()
+  $('back').href='../index.html?lang='+lang()
+  $('online').hidden=!/^https?:$/.test(location.protocol)||!['localhost','127.0.0.1'].includes(location.hostname)
+  const choices=[['case',t('QUBT · 收购与卖出','QUBT · Deal and sale')],...Object.keys(db.indexes).map(s=>[s,s+t(' · 申报目录',' · Filing index')])]
+  if(own.length)choices.push(['own',t('我的时间表','My timeline')])
+  if(remote.length)choices.push(['remote',remoteTicker+' · SEC'])
+  $('which').replaceChildren(...choices.map(([id,label])=>new Option(label,id)))
+  $('which').value=source
+}
+function select(key,at){
+  source=key
+  all=key==='case'?db.docs:key==='own'?own:key==='remote'?remote:filings(db.indexes[key])
+  days=datesOf(all)
+  setup()
+  if(cutoff)active=''
+  cutoff=''
+  const initial=iso(at)?at:key==='case'?'2026-03-10':key==='own'?days[0]:days.at(-1)
+  $('range').max=dayDiff(days.at(-1),days[0])
+  $('range').disabled=days.length<2
+  $('importer').hidden=true
+  $('challenge').open=false;$('papers').open=false
+  text('notice','');text('memory','')
+  replay(initial)
+}
+const formName=kind=>/^[345](?:\/A)?$/.test(kind)?'Form '+kind:kind
+function titleOf(d){
+  if(d.kind==='event')return d.title
+  if(d.indexOnly)return formName(d.kind)+(d.items?' · '+d.items:'')+' · '+d.accession
+  if(d.rows)return d.title+' · Form 4'
+  if(d.kind==='deal')return d.title+t(' 收购协议公开',' · Agreement announced')
+  if(d.kind==='news')return d.title+t(' 宣布完成收购',' · Completion announced')
+  if(d.kind==='8-K')return d.title+' · 8-K'
+  return d.title+' · 10-Q'
+}
+function bodyOf(d){
+  if(!d||d.indexOnly||d.kind==='event')return ''
+  if(d.rows){
+    const {sales,net}=changes(d)
+    return t('卖出 '+nfmt(sales)+' 股，表一净变化 '+format(net)+' 股。','Sold '+nfmt(sales)+' shares. Table I net change '+format(net)+'.')
+  }
+  if(d.closes)return t('当季收购业务收入 ','Revenue from acquisitions this quarter ')+'$'+d.fromDeals+'M / $'+d.total+'M'+Object.entries(d.closes).map(([n,v])=>' · '+n+t(' 交割日 ',' closed ')+v).join('')
+  if(d.closed)return t('交割日 ','Closed ')+d.closed
+  return d.kind==='8-K'||d.kind==='news'?t('这份文件没有给出交割日。','No closing date in this document.'):''
+}
+// Build a disclosure trail only from the documents present in this snapshot.
+// Each point is a public date, never the date of an underlying transaction.
+const shortDate=(day,month='long')=>new Intl.DateTimeFormat(t('zh-CN','en-US'),{month,day:'numeric',timeZone:'UTC'}).format(new Date(day))
+function sourceTrail(s,advanced){
+  const {release,trade,note}=s, trail=$('links')
+  const filing=s.docs.find(d=>d.title==='NuCrypt'&&d.kind==='8-K'&&d.day===release.day)
+  const points=[[release,[[t('公告','Release'),release]]]]
+  if(filing)points[0][1].push(['8-K',filing])
+  if(trade)points.push([trade,[['Form 4',trade]]])
+  if(note)points.push([note,[[t('季报附注 3','Note 3'),note]]])
+  const strip=mk('ol','',advanced?'trail advance':'trail')
+  strip.setAttribute('aria-label',t('按公开日期查看原文','Sources by disclosure date'))
+  for(const [doc,refs] of points){
+    const step=mk('li'), stamp=mk('time',shortDate(doc.day,'short'))
+    stamp.dateTime=doc.day
+    stamp.setAttribute('aria-label',doc.day)
+    if(doc===points.at(-1)[0])step.setAttribute('aria-current','step')
+    const sources=mk('div')
+    for(const [label,item] of refs)sources.append(link(label,item.url))
+    step.append(stamp,sources)
+    strip.append(step)
+  }
+  trail.replaceChildren(strip)
+}
+function narrative(s,advanced=false){
+  const {release,trade,note,afterNews,gap,firstSale}=s
+  const newest=s.docs.find(d=>d.accession===focusForm&&d.day===s.docs[0]?.day)||s.docs[0],featured=source==='case'&&release&&(!note||newest===note)
+  const refs=[]
+  let title='',body='',label=''
+  if(featured){
+    if(note){
+      title=t('从交割到首次卖出，隔了 '+gap+' 天。',gap+' days from closing to the first sale.')
+      const close=shortDate(note.closes.NuCrypt), sale=shortDate(firstSale)
+      body=t('季报附注 3 确认，交割日是 '+close+'。这份申报中最早的卖出在 '+sale+'。相隔 '+afterNews+' 天的是公告和卖出。','Note 3 puts the closing on '+close+'. The first sale in this filing was on '+sale+'. The '+afterNews+'-day gap runs from the announcement.')
+    }else if(trade){
+      title=t('交割到首次卖出，隔了几天？','How long from closing to the first sale?')
+      const filed=shortDate(trade.day),sale=shortDate(firstSale),news=shortDate(release.day)
+      body=t(filed+' 公开的 Form 4 显示，Roberts 在 '+sale+' 卖出了股票。公司在 '+news+' 宣布已完成收购。','The '+filed+' Form 4 reveals Roberts’ '+sale+' sale. The company announced completion on '+news+'.')
+    }else{
+      title=t('公司说收购完成了。哪天交割的？','The deal is done. When did it close?')
+      body=t('3 月 5 日，QCi 宣布已完成收购 NuCrypt。公告和当天的 8-K 都没写交割日。','On March 5, QCi announced it had acquired NuCrypt. Neither the release nor the 8-K specifies the closing date.')
+      if(s.asof==='2026-03-10'){
+        title=t('3 月 10 日，尚未见新的卖出申报。','March 10. No new sale disclosed yet.')
+        body=t('最新消息停在 3 月 5 日。QCi 宣布已完成对 NuCrypt 的收购。','The latest records here are from March 5, when QCi announced it had acquired NuCrypt.')
+      }
+    }
+    label='QUBT  /  NUCRYPT'
+  }else if(newest){
+    label=name()+'  /  '+newest.day
+    title=newest.indexOnly?formName(newest.kind)+t(' 已公开',' was filed'):titleOf(newest)
+    body=newest.indexOnly?[newest.accession,newest.items].filter(Boolean).join('  ·  '):bodyOf(newest)
+    if(newest.url)refs.push([t('原文','Source'),newest.url])
+  }else{
+    title=t('这天还没有可看的记录','No records by this date')
+    body=t('前进到首份公开资料。','Advance to the first record.')
+  }
+  text('kicker',label);text('title',title);text('facts',body)
+  if(featured)sourceTrail(s,advanced)
+  else $('links').replaceChildren(...refs.map(a=>link(...a)))
+  $('vote').replaceChildren();text('answer','')
+  if(newest&&!featured){
+    const others=s.docs.filter(d=>d.day===newest.day&&d!==newest)
+    if(others.length){
+      const b=mk('button',t('同日另有 '+others.length+' 条 ↓',others.length+' more that day ↓'),'flat')
+      b.onclick=()=>{pageSize=Math.max(pageSize,others.length+1);showPapers();$('papers').open=true;$('papers').scrollIntoView()}
+      $('vote').append(b)
+      if(source==='own'&&others.length<=4)for(const r of others)$('links').append(link(r.title,r.url))
+    }
+  }
+  if(trade&&release&&!note){
+    for(const [id,label] of [['five',t('5 天','5 days')],['wait',t('当时还不知道','Still unknown')]]){
+      const b=mk('button',label);b.id=id;b.onclick=()=>{if(verdict!==id)remember(label);verdict=id;narrative(s);$(id).focus({preventScroll:true})}
+      b.setAttribute('aria-pressed',String(id===verdict));$('vote').append(b)
+    }
+    if(verdict)text('answer',t('能确定的是公告过了 '+afterNews+' 天。交割日仍待披露。','Only the '+afterNews+' days from the announcement are known. The closing date is still missing.'))
+  }
+}
+function showPapers(){
+  text('count',t('截至当天公开的 '+visible.docs.length+' 份记录',visible.docs.length+' records public by this date'))
+  $('list').replaceChildren()
+  for(const d of visible.docs.slice(0,pageSize)){
+    const item=mk('div','','entry'),body=mk('div')
+    body.append(link(titleOf(d),d.url),mk('p',bodyOf(d)))
+    if(d.rows){
+      const b=mk('button',t('看整张表','Inspect rows'),'flat')
+      b.onclick=()=>{active=d.accession;$('challenge').open=true;check();$('challenge').scrollIntoView()}
+      body.append(b)
+    }
+    item.append(mk('time',d.day),body);$('list').append(item)
+  }
+  $('more').hidden=pageSize>=visible.docs.length
+}
+function check(){
+  const items=audit(visible.docs,strict)
+  $('challenge').hidden=!items.length
+  $('cards').replaceChildren();$('evidence').replaceChildren()
+  text('result','')
+  if(!items.length){active='';return}
+  $('strict').setAttribute('aria-pressed',strict)
+  $('tie').setAttribute('aria-pressed',!strict)
+  const bad=items.filter(x=>x.proof)
+  text('result',t('截至这天，'+items.length+' 份表里有 '+bad.length+' 个反例。',bad.length+' counterexamples across '+items.length+' filings so far.'))
+  const selected=items.find(x=>x.row.accession===active)||bad[0]||items[0]
+  active=selected.row.accession
+  items.forEach((x,i)=>{
+    const b=mk('button',String(i+1).padStart(2,'0'),(x.proof?'fail ':'')+(x===selected?'current':''))
+    b.append(mk('br'),x.proof?'!':'✓')
+    b.setAttribute('aria-pressed',x===selected)
+    b.setAttribute('aria-label',x.row.title+' '+x.row.day+(x.proof?t(' 反例',' counterexample'):''))
+    b.onclick=()=>{active=x.row.accession;check();$('cards').children[i].focus()}
+    $('cards').append(b)
+  })
+  const {row,net}=selected
+  const box=$('evidence')
+  const saleRows=items.flatMap(x=>x.row.rows.filter(r=>r.code==='S').map(r=>({trade:r.date,filed:x.row.day})))
+  const early=saleRows.filter(r=>r.trade<r.filed).length
+  text('note',t('按交易日画图，会提前显示 '+saleRows.length+' 笔卖出中的 '+early+' 笔。这里只算申报表一的普通股，未计期权。','Plotting by trade date would show '+early+' of '+saleRows.length+' sales too soon. Table I common shares only, excluding options.'))
+  box.append(link(row.title+' · '+row.day+' ↗',row.url))
+  for(const r of row.rows){
+    const line=mk('div','','head amount')
+    const code=r.code==='S'?t('卖出','Sale'):r.code==='M'?t('行权','Exercise'):t('获授','Grant')
+    line.append(mk('span',r.date+' · '+code),mk('b',format(r.delta)))
+    box.append(line)
+  }
+  box.append(mk('strong',(selected.proof?t('反例','Counterexample'):t('符合','Consistent'))+t(' · 表一净变化 ',' · Table I net ')+format(net)))
+  if(!$('back').hidden){
+    const action=mk('a',t('在 Uncle Watch 逐行看脚注 →','Inspect these footnotes in Uncle Watch →'))
+    action.href='../uncle/index.html?'+new URLSearchParams({ticker:'QUBT',asof:row.day,filing:row.accession,lang:lang()})
+    box.append(action)
+  }
+}
+const example=()=>t('2026-01-15,项目开始\n2026-02-12,公布第一轮结果','2026-01-15,Project begins\n2026-02-12,Results released')
+const storeKey='peach.insider.predictions.v1'
+let notes=[]
+try{const a=JSON.parse(localStorage.getItem(storeKey));if(Array.isArray(a))notes=a}catch{}
+const sourceKey=()=>source==='remote'?'SEC/'+remoteTicker:source==='own'?'session/'+session:source
+let session=0
+function records(){return notes.filter(n=>n&&n.key===sourceKey()&&n.cut<=cutoff)}
+function remember(label){
+  notes.push({key:sourceKey(),cut:cutoff,label})
+  let saved=false
+  if(source!=='own')try{localStorage.setItem(storeKey,JSON.stringify(notes.filter(n=>!n.key.startsWith('session/'))));saved=true}catch{}
+  text('memory',saved?t('已记在此浏览器。','Saved in this browser.'):t('仅本页保留，导出可留存。','This tab only. Export to keep it.'))
+  displayNotes()
+}
+function displayNotes(){
+  $('saved').replaceChildren()
+  for(const n of records().slice().reverse()){
+    const row=mk('div','','entry')
+    const jump=mk('button',n.cut,'flat')
+    jump.onclick=()=>replay(n.cut)
+    const more=visible.docs.filter(d=>d.day>n.cut),body=mk('div')
+    body.append(mk('p',n.label))
+    if(more.length){
+      body.append(mk('small',t('后来公开 ','Later records ')+more.length+' · '),link(titleOf(more[0]),more[0].url))
+    }
+    row.append(jump,body);$('saved').append(row)
+  }
+}
+function replay(day){
+  if(!iso(day)){$('cut').value=cutoff;return}
+  if(cutoff!==day){verdict='';pageSize=15;if(cutoff)active='';text('notice','');text('memory','');$('judgment').value=''}
+  const previous=cutoff
+  cutoff=day;visible=snapshot(all,day)
+  $('cut').value=day;$('range').value=dayDiff(day,days[0])
+  $('prev').disabled=day<=days[0];$('next').disabled=day>=days.at(-1)
+  $('range').setAttribute('aria-valuetext',day)
+  $('copy').hidden=['own','remote'].includes(source)
+  $('archive').hidden=source!=='case'
+  $('uncle').hidden=$('back').hidden||source==='own'
+  $('watch').hidden=$('uncle').hidden
+  const named=visible.docs.find(d=>d.accession===focusForm&&d.day===cutoff)
+  $('uncle').href='../uncle/index.html?'+new URLSearchParams({ticker:name(),asof:cutoff,lang:lang(),...(named?{filing:named.accession}:{})})
+  $('watch').href='../index.html?'+new URLSearchParams({watch:'sec',q:name(),lang:lang(),asof:cutoff})+'#watch'
+  text('scope',source==='case'?t('QUBT 选样 · 按公开日回放，交易日可能更早。','Selected QUBT documents by public date. Trades may be earlier.'):source==='own'?t('按你给的公开日期排序。','Ordered by the dates you provided.'):t('部分申报目录 · 最新收录至 ','Selected filing index · snapshot through ')+days.at(-1))
+  narrative(visible,Boolean(previous&&visible.docs[0]?.day>previous))
+  showPapers();check();displayNotes()
+}
+$('which').onchange=()=>select($('which').value)
+$('lang').onclick=()=>{en=!en;setup();replay(cutoff)}
+$('next').onclick=()=>replay(days.find(s=>s>cutoff))
+$('prev').onclick=()=>replay(days.filter(s=>s<cutoff).at(-1))
+$('range').oninput=()=>replay(dayAdd(days[0],Number($('range').value)))
+$('cut').onchange=()=>replay($('cut').value)
+$('more').onclick=()=>{pageSize+=15;showPapers()}
+$('strict').onclick=()=>{strict=true;check()}
+$('tie').onclick=()=>{strict=false;check()}
+$('keep').onsubmit=e=>{e.preventDefault();const v=$('judgment').value.trim();if(v)remember(v);$('judgment').value=''}
+$('openImport').onclick=()=>{$('importer').hidden=!$('importer').hidden;if(!$('importer').hidden)$('paste').focus()}
+$('sample').onclick=()=>{$('paste').value=example();text('bad','')}
+$('importer').onsubmit=e=>{
+  e.preventDefault()
+  try{
+    const items=readEvents($('paste').value)
+    own=items;session++;select('own');text('bad','')
+  }catch(err){
+    text('bad',err.message==='size'?t('请放 1 至 4000 行。','Use 1–4,000 rows.'):t('请检查第 '+err.message+' 行的日期与内容。','Check the date and event on line '+err.message+'.'))
+  }
+}
+$('lookup').onclick=async()=>{
+ const ticker=$('ticker').value.toUpperCase().trim()
+ if(!/^[A-Z0-9.-]{1,12}$/.test(ticker)){text('bad',t('请输入公司代码。','Enter a ticker.'));return}
+ $('lookup').disabled=true;text('bad',t('正在读取目录…','Reading index…'))
+ try{
+   const r=await fetch('/api/index?ticker='+encodeURIComponent(ticker))
+   if(!r.ok)throw Error('offline')
+   const data=await r.json()
+   if(!data.index[1].length)throw Error('empty')
+   remote=filings(data.index);remoteTicker=ticker
+   select('remote',iso(query.get('asof'))?query.get('asof'):null);text('bad','')
+ }catch{text('bad',t('没有读到这家公司的目录。可粘贴时间表，或用本地服务连接 SEC。','No filing index available. Paste events or connect to SEC with the local service.'))}
+ finally{$('lookup').disabled=false}
+}
+function urlNow(){
+  const u=new URL(location.href)
+  u.search=new URLSearchParams({lang:lang(),asof:cutoff,ticker:name(),view:source==='case'?'case':'index'})
+  u.hash=''
+  if(focusForm&&visible.docs.some(d=>d.indexOnly&&d.accession===focusForm&&d.day===cutoff))u.searchParams.set('form',focusForm)
+  if($('challenge').open&&active){
+    u.searchParams.set('form',active)
+    u.searchParams.set('claim',strict?'decrease':'nonincrease')
+    u.hash='challenge'
+  }
+  return u.href
+}
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(urlNow());text('notice',location.protocol==='file:'?t('已复制本机链接。发给别人可用导出。','Local link copied. Export for others.'):t('已复制此日期的链接。','Copied.'))}
+  catch{text('notice',urlNow())}
+}
+$('download').onclick=()=>{
+  const rows=audit(visible.docs,strict)
+  const report={scope:name(),asof:cutoff,records:visible.docs,predictions:records(),comparison:strict?'net<0':'net<=0',check:rows.map(({row,net,sales,status,proof})=>({accession:row.accession,net,sales,status,proof}))}
+  const a=mk('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+  a.download='evidence-'+cutoff+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+select(source,query.get('asof'))
+if(location.hash==='#import')$('openImport').click()
+if(location.hash==='#challenge'||(source==='case'&&focusForm&&active===focusForm))$('challenge').open=true
+if(selected&&(!Object.hasOwn(db.indexes,selected)||query.get('view')==='live')&&/^[A-Z0-9.-]{1,15}$/.test(selected)){
+ $('ticker').value=selected;$('importer').hidden=false
+ text('bad',selected+t(' 需要联网更新。下方仍是样本。',' needs a live index. The sample is still shown below.'))
+ if(!$('online').hidden)$('lookup').click()
+}
+
+</script></body></html>

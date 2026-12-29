@@ -1,0 +1,4 @@
+quarter,period_end,filed,quarter_revenue_m,quarter_acquisitions_m,ytd_acquisitions_m,report_url,filing_url
+Q1,2026-03-31,2026-05-11,3.7,3.5,3.5,https://www.sec.gov/Archives/edgar/data/1758009/000121390026054473/ea0289133-10q_quantum.htm,https://www.sec.gov/Archives/edgar/data/1758009/000121390026054473/0001213900-26-054473-index.htm
+Q2,2026-06-30,2026-08-10,5.6,5.1,8.6,https://www.sec.gov/Archives/edgar/data/1758009/000162828026055218/qubt-20260630.htm,https://www.sec.gov/Archives/edgar/data/1758009/000162828026055218/0001628280-26-055218-index.htm
+Q3,2026-09-30,2026-11-09,9.5,8.8,17.4,https://www.sec.gov/Archives/edgar/data/1758009/000162828026072119/qubt-20260930.htm,https://www.sec.gov/Archives/edgar/data/1758009/000162828026072119/0001628280-26-072119-index.html
