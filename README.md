@@ -8,6 +8,8 @@ Replay SEC disclosures by date. What was public when an insider sold shares?
 
 Choose a sample ticker or [import your own timeline](https://peachmo16.github.io/PeachMo16/try/insider/index.html?lang=en#import). In the **22-document example**, select **Next disclosure** to see what changed on March 11.
 
+**[December replay](https://peachmo16.github.io/PeachMo16/try/insider/index.html?lang=en#december)** · [中文](https://peachmo16.github.io/PeachMo16/try/insider/index.html?lang=zh#december) · Did the company file on the day it announced its agreement? Compare the release with the SEC record.
+
 <details>
 <summary><b>Which document settles the date? · 哪份文件才写明交割日？</b></summary>
 

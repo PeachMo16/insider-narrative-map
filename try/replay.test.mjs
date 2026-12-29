@@ -6,6 +6,23 @@ const read=n=>fs.readFileSync(new URL(n,import.meta.url),'utf8')
 const data=JSON.parse(read('index.html').match(/const db=(\{.*\})\n/)[1])
 const {snapshot,datesOf,dayAdd,audit,readEvents,filings}=vm.runInNewContext(read('check.js')+'\n'+read('logic.js')+'\n;({snapshot,datesOf,dayAdd,audit,readEvents,filings})',{URL})
 const last=datesOf(data.docs).at(-1)
+test('Separate December case uses publication dates, not the 8-K event date',()=>{
+  assert.equal(data.docs.length,22)
+  assert.equal(data.docs.some(d=>d.accession==='0001213900-26-127473'),false)
+  assert.deepEqual(data.december,JSON.parse(read('december.json')))
+  const docs=day=>snapshot(data.december,day).docs
+  assert.equal(docs('2026-12-06').length,0)
+  assert.equal(docs('2026-12-07').length,1)
+  assert.equal(new URL(docs('2026-12-07')[0].url).host,'quantumcomputinginc.com')
+  assert.doesNotMatch(JSON.stringify(docs('2026-12-07')),/8-K|sec\.gov|2026-12-08/)
+  const [filed,release]=docs('2026-12-08')
+  assert.equal(filed.day,'2026-12-08')
+  assert.equal(filed.periodOfReport,release.day)
+  assert.equal(filed.accession,'0001213900-26-127473')
+  assert.match(filed.url,/www\.sec\.gov\/Archives\/edgar\/data\/1758009\/000121390026127473\//)
+  assert.ok(filed.indexUrl.endsWith('/'+filed.accession+'-index.htm'))
+  assert.equal(snapshot(data.december,'2026-12-08').note,undefined)
+})
 test('Show only what survives physically removing all later records',()=>{
   let days=0
   for(let date='2025-03-24'; date<=last; date=dayAdd(date,1)){

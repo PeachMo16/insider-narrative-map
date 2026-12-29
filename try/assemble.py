@@ -51,7 +51,7 @@ def build():
         ref=ref.replace('export function','function')
         ref='const isDeepStrictEqual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\n'+ref
         (ROOT/'check.js').write_text('/* PeachMo16 · Gold Digger · tools/refute.mjs (plain JSON) */\n'+ref.rstrip()+'\n')
-    db=dict(docs=compose(),indexes=indexes)
+    db=dict(docs=compose(),indexes=indexes,december=json.loads((ROOT/'december.json').read_text()))
     if len(indexes)==5:(ROOT/'indexes.json').write_text(json.dumps(indexes,separators=(',',':')))
     else:db["indexes"]=json.loads((ROOT/'indexes.json').read_text())
     page=(ROOT/'shell.html').read_text()

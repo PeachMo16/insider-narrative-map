@@ -5,6 +5,7 @@ const t=(cn,english)=>en?english:cn,lang=()=>t('zh','en')
 const selected=query.get('ticker')?.toUpperCase()
 const focusForm=query.get('form')
 let source=(selected && Object.hasOwn(db.indexes,selected) && (selected!=='QUBT'||query.get('view')==='index'||(focusForm&&!db.docs.some(d=>d.accession===focusForm))))?selected:'case'
+if(location.hash==='#december')source='december'
 let own=[], remote=[], remoteTicker='', cutoff='', all=[], days=[], visible, verdict='', pageSize=15
 let strict=query.get('claim')!=='nonincrease',active=query.get('form')||''
 const mk=(tag,value='',cls='')=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;return e}
@@ -14,7 +15,7 @@ function link(label,url){
 }
 const format=n=>n.toLocaleString('en-US',{signDisplay:'exceptZero'}).replace('-','−')
 const nfmt=n=>n.toLocaleString('en-US')
-const name=()=>source==='case'?'QUBT':source==='own'?t('我的时间表','My timeline'):source==='remote'?remoteTicker:source
+const name=()=>source==='case'||source==='december'?'QUBT':source==='own'?t('我的时间表','My timeline'):source==='remote'?remoteTicker:source
 function setup(){
   document.documentElement.lang=lang()
   const labels={back:['四个项目','All projects'],lang:['English','中文'],prev:['← 上一次','← Previous'],next:['下一次公开 →','Next disclosure →'],
@@ -32,7 +33,7 @@ function setup(){
   $('paste').placeholder=example()
   $('back').href='../index.html?lang='+lang()
   $('online').hidden=!/^https?:$/.test(location.protocol)||!['localhost','127.0.0.1'].includes(location.hostname)
-  const choices=[['case',t('QUBT · 收购与卖出','QUBT · Deal and sale')],...Object.keys(db.indexes).map(s=>[s,s+t(' · 申报目录',' · Filing index')])]
+  const choices=[['case',t('QUBT · 收购与卖出','QUBT · Deal and sale')],['december',t('QUBT · 十二月消息','QUBT · December news')],...Object.keys(db.indexes).map(s=>[s,s+t(' · 申报目录',' · Filing index')])]
   if(own.length)choices.push(['own',t('我的时间表','My timeline')])
   if(remote.length)choices.push(['remote',remoteTicker+' · SEC'])
   $('which').replaceChildren(...choices.map(([id,label])=>new Option(label,id)))
@@ -40,12 +41,12 @@ function setup(){
 }
 function select(key,at){
   source=key
-  all=key==='case'?db.docs:key==='own'?own:key==='remote'?remote:filings(db.indexes[key])
+  all=key==='case'?db.docs:key==='december'?db.december:key==='own'?own:key==='remote'?remote:filings(db.indexes[key])
   days=datesOf(all)
   setup()
   if(cutoff)active=''
   cutoff=''
-  const initial=iso(at)?at:key==='case'?'2026-03-10':key==='own'?days[0]:days.at(-1)
+  const initial=iso(at)?at:key==='case'?'2026-03-10':key==='own'||key==='december'?days[0]:days.at(-1)
   $('range').max=dayDiff(days.at(-1),days[0])
   $('range').disabled=days.length<2
   $('importer').hidden=true
@@ -56,6 +57,7 @@ function select(key,at){
 const formName=kind=>/^[345](?:\/A)?$/.test(kind)?'Form '+kind:kind
 function titleOf(d){
   if(d.kind==='event')return d.title
+  if(d.kind==='release')return d.title+t(' · 公司新闻稿',' · Company release')
   if(d.indexOnly)return formName(d.kind)+(d.items?' · '+d.items:'')+' · '+d.accession
   if(d.rows)return d.title+' · Form 4'
   if(d.kind==='deal')return d.title+t(' 收购协议公开',' · Agreement announced')
@@ -65,6 +67,8 @@ function titleOf(d){
 }
 function bodyOf(d){
   if(!d||d.indexOnly||d.kind==='event')return ''
+  if(d.kind==='release')return t('QCi 宣布与 PacSci 达成协议。','QCi announced an agreement with PacSci.')
+  if(d.periodOfReport)return t('事件日 ','Event date ')+d.periodOfReport+t(' · 申报日 ',' · Filed ')+d.day
   if(d.rows){
     const {sales,net}=changes(d)
     return t('卖出 '+nfmt(sales)+' 股，表一净变化 '+format(net)+' 股。','Sold '+nfmt(sales)+' shares. Table I net change '+format(net)+'.')
@@ -77,13 +81,17 @@ function bodyOf(d){
 // Each point is a public date, never the date of an underlying transaction.
 const shortDate=(day,month='long')=>new Intl.DateTimeFormat(t('zh-CN','en-US'),{month,day:'numeric',timeZone:'UTC'}).format(new Date(day))
 function sourceTrail(s,advanced){
-  const {release,trade,note}=s, trail=$('links')
+  const {release,trade,note}=s
   const filing=s.docs.find(d=>d.title==='NuCrypt'&&d.kind==='8-K'&&d.day===release.day)
   const points=[[release,[[t('公告','Release'),release]]]]
   if(filing)points[0][1].push(['8-K',filing])
   if(trade)points.push([trade,[['Form 4',trade]]])
   if(note)points.push([note,[[t('季报附注 3','Note 3'),note]]])
+  drawTrail(points,advanced)
+}
+function drawTrail(points,advanced){
   const strip=mk('ol','',advanced?'trail advance':'trail')
+  if(source==='december')strip.classList.add('two-days')
   strip.setAttribute('aria-label',t('按公开日期查看原文','Sources by disclosure date'))
   for(const [doc,refs] of points){
     const step=mk('li'), stamp=mk('time',shortDate(doc.day,'short'))
@@ -95,14 +103,24 @@ function sourceTrail(s,advanced){
     step.append(stamp,sources)
     strip.append(step)
   }
-  trail.replaceChildren(strip)
+  $('links').replaceChildren(strip)
 }
 function narrative(s,advanced=false){
   const {release,trade,note,afterNews,gap,firstSale}=s
   const newest=s.docs.find(d=>d.accession===focusForm&&d.day===s.docs[0]?.day)||s.docs[0],featured=source==='case'&&release&&(!note||newest===note)
   const refs=[]
   let title='',body='',label=''
-  if(featured){
+  const december=source==='december'&&Boolean(newest)
+  if(december){
+    label='QUBT  /  PACSCI'
+    if(newest.kind==='release'){
+      title=t('只看新闻稿，能知道申报日吗？','Can a press release tell you the filing date?')
+      body=t('12 月 7 日，QCi 宣布与 PacSci 达成协议。点「下一次公开」核对申报日。','On December 7, QCi announced an agreement with PacSci. Select “Next disclosure” to check the filing date.')
+    }else{
+      title=t('消息比申报早一天。','The news came a day before the filing.')
+      body=t('8-K 封面的 12 月 7 日是事件日。SEC 列出的申报日是 12 月 8 日。第 7.01 项引用了前一天的新闻稿。','The 8-K cover gives December 7 as the event date. The SEC lists December 8 as the filing date. Item 7.01 cites the previous day’s release.')
+    }
+  }else if(featured){
     if(note){
       title=t('从交割到首次卖出，隔了 '+gap+' 天。',gap+' days from closing to the first sale.')
       const close=shortDate(note.closes.NuCrypt), sale=shortDate(firstSale)
@@ -130,7 +148,10 @@ function narrative(s,advanced=false){
     body=t('前进到首份公开资料。','Advance to the first record.')
   }
   text('kicker',label);text('title',title);text('facts',body)
-  if(featured)sourceTrail(s,advanced)
+  if(december)drawTrail([...s.docs].reverse().map(d=>[d,d.kind==='release'
+    ?[[t('新闻稿','Release'),d]]
+    :[['8-K',d],[t('SEC 日期','SEC dates'),{url:d.indexUrl}]]]),advanced)
+  else if(featured)sourceTrail(s,advanced)
   else $('links').replaceChildren(...refs.map(a=>link(...a)))
   $('vote').replaceChildren();text('answer','')
   if(newest&&!featured){
@@ -151,7 +172,7 @@ function narrative(s,advanced=false){
   }
 }
 function showPapers(){
-  text('count',t('截至当天公开的 '+visible.docs.length+' 份记录',visible.docs.length+' records public by this date'))
+  text('count',t('截至当天公开的 '+visible.docs.length+' 份记录',visible.docs.length+(visible.docs.length===1?' record':' records')+' public by this date'))
   $('list').replaceChildren()
   for(const d of visible.docs.slice(0,pageSize)){
     const item=mk('div','','entry'),body=mk('div')
@@ -242,12 +263,12 @@ function replay(day){
   $('range').setAttribute('aria-valuetext',day)
   $('copy').hidden=['own','remote'].includes(source)
   $('archive').hidden=source!=='case'
-  $('uncle').hidden=$('back').hidden||source==='own'
+  $('uncle').hidden=$('back').hidden||source==='own'||source==='december'
   $('watch').hidden=$('uncle').hidden
   const named=visible.docs.find(d=>d.accession===focusForm&&d.day===cutoff)
   $('uncle').href='../uncle/index.html?'+new URLSearchParams({ticker:name(),asof:cutoff,lang:lang(),...(named?{filing:named.accession}:{})})
   $('watch').href='../index.html?'+new URLSearchParams({watch:'sec',q:name(),lang:lang(),asof:cutoff})+'#watch'
-  text('scope',source==='case'?t('QUBT 选样 · 按公开日回放，交易日可能更早。','Selected QUBT documents by public date. Trades may be earlier.'):source==='own'?t('按你给的公开日期排序。','Ordered by the dates you provided.'):t('部分申报目录 · 最新收录至 ','Selected filing index · snapshot through ')+days.at(-1))
+  text('scope',source==='december'?t('QUBT 选样 · 按每份原文的公开日回放。','Selected QUBT records by public date.'):source==='case'?t('QUBT 选样 · 按公开日回放，交易日可能更早。','Selected QUBT documents by public date. Trades may be earlier.'):source==='own'?t('按你给的公开日期排序。','Ordered by the dates you provided.'):t('部分申报目录 · 最新收录至 ','Selected filing index · snapshot through ')+days.at(-1))
   narrative(visible,Boolean(previous&&visible.docs[0]?.day>previous))
   showPapers();check();displayNotes()
 }
@@ -288,6 +309,11 @@ $('lookup').onclick=async()=>{
 }
 function urlNow(){
   const u=new URL(location.href)
+  if(source==='december'){
+    u.search=new URLSearchParams({lang:lang(),asof:cutoff})
+    u.hash='december'
+    return u.href
+  }
   u.search=new URLSearchParams({lang:lang(),asof:cutoff,ticker:name(),view:source==='case'?'case':'index'})
   u.hash=''
   if(focusForm&&visible.docs.some(d=>d.indexOnly&&d.accession===focusForm&&d.day===cutoff))u.searchParams.set('form',focusForm)
@@ -311,7 +337,7 @@ $('download').onclick=()=>{
 select(source,query.get('asof'))
 if(location.hash==='#import')$('openImport').click()
 if(location.hash==='#challenge'||(source==='case'&&focusForm&&active===focusForm))$('challenge').open=true
-if(selected&&(!Object.hasOwn(db.indexes,selected)||query.get('view')==='live')&&/^[A-Z0-9.-]{1,15}$/.test(selected)){
+if(source!=='december'&&selected&&(!Object.hasOwn(db.indexes,selected)||query.get('view')==='live')&&/^[A-Z0-9.-]{1,15}$/.test(selected)){
  $('ticker').value=selected;$('importer').hidden=false
  text('bad',selected+t(' 需要联网更新。下方仍是样本。',' needs a live index. The sample is still shown below.'))
  if(!$('online').hidden)$('lookup').click()

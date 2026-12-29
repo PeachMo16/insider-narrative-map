@@ -38,6 +38,7 @@ input:not([type=range]),select,textarea{border-color:#8c769d}
 
 /* Public dates grow left to right. A rewind removes later sources. */
 .trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:4px 0 0;width:100%}
+.trail.two-days{grid-template-columns:2fr 3fr;max-width:28rem}
 .trail li{position:relative;padding:12px 4px 0 0}
 .trail li::before,.trail li:not(:last-child)::after{position:absolute;content:"";background:var(--blue)}
 .trail li::before{top:1px;left:0;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 2px var(--bg);z-index:1}
